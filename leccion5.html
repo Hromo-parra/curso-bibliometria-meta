@@ -323,14 +323,56 @@
       <div style="background:var(--amber);color:#fff;padding:14px 6px;font-weight:800;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;">6</div>
       <div style="padding:13px 16px;">
         <b>Evolución temática <span style="font-weight:400;font-size:12px;color:var(--mute);">(paso extra)</span></b>
-        <p style="margin:6px 0 0;font-size:13.5px;color:var(--mute);">Para esto necesitas dividir tu corpus en dos períodos. Pide el script <b>EpiGene_corpus_temporal.R</b> como modelo — solo cambia el nombre de tu archivo y el año de corte. Genera dos archivos <code>.RData</code> y cárgalos en <b>Conceptual Structure → Thematic Evolution</b>.</p>
+        <p style="margin:6px 0 0;font-size:13.5px;color:var(--mute);">Para la evolución temática necesitas exportar tu corpus <b>dividido en dos períodos</b> (p.&nbsp;ej. 2000–2014 y 2015–2024) y cargar cada mitad por separado en <b>Conceptual Structure → Thematic Evolution</b>. Este paso requiere preparación previa — es más avanzado y tu profesor puede orientarte cuando estés listo para intentarlo.</p>
       </div>
     </div>
 
   </div>
 
-  <div style="background:var(--amberL);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 24px;font-size:14px;">
+  <div style="background:var(--amberL);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 16px;font-size:14px;">
     <b>Si algo no carga o la red sale vacía:</b> revisa que el archivo tenga la columna de palabras clave (<b>DE</b> o <b>ID</b>). Muchos artículos de Scopus no incluyen keywords del autor — en ese caso usa <b>Keywords Plus (ID)</b> en lugar de DE.
+  </div>
+
+  <h2 class="sec">¿Qué hago si me salen demasiados resultados?</h2>
+  <p class="body">Si tu búsqueda arroja más de 2,000 artículos, el problema no es Biblioshiny — es que la pregunta es demasiado amplia. <b>La búsqueda no es el corpus: el corpus empieza cuando la pregunta es suficientemente específica.</b></p>
+
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:12px 0 8px;">
+    <div style="background:var(--night);color:#fff;padding:10px 16px;font-weight:800;font-size:14px;">Estrategia para acotar paso a paso</div>
+
+    <div style="display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--border);">
+      <div style="background:var(--indigo);color:#fff;padding:14px 6px;font-weight:800;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;">1</div>
+      <div style="padding:12px 16px;">
+        <b>Aplica los filtros básicos en Scopus o WoS</b>
+        <p style="margin:5px 0 0;font-size:13.5px;color:var(--mute);">Área temática · Años (p.&nbsp;ej. 2015–2025) · Tipo de documento: Article y Review · Idioma: English. Estos filtros solos suelen reducir a la mitad los resultados.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--border);">
+      <div style="background:var(--indigo);color:#fff;padding:14px 6px;font-weight:800;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;">2</div>
+      <div style="padding:12px 16px;">
+        <b>Si siguen siendo más de 2,000: agrega un tercer término</b>
+        <p style="margin:5px 0 0;font-size:13.5px;color:var(--mute);">Tu búsqueda de dos términos es demasiado amplia. Añade un concepto más específico que defina el <em>enfoque</em> de tu tesis.</p>
+        <div style="background:var(--soft);border-radius:8px;padding:9px 12px;margin:8px 0;font-size:13px;">
+          <b>Ejemplo del ensayo en clase:</b><br>
+          <span style="color:var(--coral);">epilepsy AND Genes → 6,311 ✗</span><br>
+          <span style="color:var(--teal);">epilepsy AND Genes AND GABA → 355 ✓</span><br>
+          <span style="color:var(--teal);">epilepsy AND Genes AND ion channels → 344 ✓</span>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--mute);">Elige el tercer término según tu enfoque real: una proteína, un mecanismo, un fármaco, una técnica o una población específica.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:44px 1fr;">
+      <div style="background:var(--teal);color:#fff;padding:14px 6px;font-weight:800;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;">3</div>
+      <div style="padding:12px 16px;">
+        <b>Verifica que el número final esté entre 100 y 2,000</b>
+        <p style="margin:5px 0 0;font-size:13.5px;color:var(--mute);">Menos de 100 → la búsqueda es muy restrictiva (amplía un poco). Más de 2,000 → sigue acotando. El rango óptimo para Biblioshiny es <b>200–800 artículos</b>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--coralL);border-left:4px solid var(--coral);border-radius:0 10px 10px 0;padding:12px 16px;margin:8px 0 24px;font-size:14px;">
+    <b>Error frecuente: confundir PubMed con PMC.</b> Entra siempre a <b>pubmed.ncbi.nlm.nih.gov</b> (base bibliográfica con metadatos completos), no a PMC (pmc.ncbi.nlm.nih.gov), que es solo repositorio de texto completo y tiene metadatos incompletos para bibliometría.
   </div>
 
   <div class="btnrow"><a href="leccion4.html">← Sesión 4</a><a href="index.html">Aula</a><a href="leccion6.html">Sesión 6 →</a></div>
