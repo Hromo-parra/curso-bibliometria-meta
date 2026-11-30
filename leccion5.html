@@ -265,6 +265,74 @@
     </div>
   </div>
 
+  <h2 class="sec">Hazlo con tu propio corpus</h2>
+  <p class="body">Con R y bibliometrix ya instalados en tu computadora, puedes replicar exactamente lo que viste en clase con la literatura de tu tema de tesis. Sigue estos pasos en orden.</p>
+
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:12px 0 24px;">
+
+    <div style="display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--border);">
+      <div style="background:var(--night);color:#fff;padding:14px 6px;font-weight:800;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;">1</div>
+      <div style="padding:13px 16px;">
+        <b>Descarga tu corpus de WoS o Scopus</b>
+        <p style="margin:6px 0 0;font-size:13.5px;color:var(--mute);">En Web of Science: exporta como <b>BibTeX</b> o <b>Plain Text</b>. En Scopus: exporta como <b>BibTeX</b> o <b>RIS</b>. Recomendado: mínimo <b>100 artículos</b> para que el mapa tenga sentido. Guarda el archivo en una carpeta fácil de encontrar.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--border);">
+      <div style="background:var(--indigo);color:#fff;padding:14px 6px;font-weight:800;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;">2</div>
+      <div style="padding:13px 16px;">
+        <b>Abre R y lanza Biblioshiny</b>
+        <div style="background:var(--soft);border-radius:8px;padding:10px 13px;margin:8px 0;font-family:monospace;font-size:13px;color:var(--indigo);">library(bibliometrix)<br>biblioshiny()</div>
+        <p style="margin:0;font-size:13.5px;color:var(--mute);">Se abrirá una ventana en tu navegador. No la cierres — R tiene que seguir corriendo en el fondo.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--border);">
+      <div style="background:var(--indigo);color:#fff;padding:14px 6px;font-weight:800;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;">3</div>
+      <div style="padding:13px 16px;">
+        <b>Carga tu archivo</b>
+        <p style="margin:6px 0 0;font-size:13.5px;color:var(--mute);">En Biblioshiny: menú <b>Data</b> → <b>Load data</b> → elige el formato de tu archivo → busca el archivo que descargaste → clic en <b>Load</b>. Verás el número de artículos cargados en la parte superior.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--border);">
+      <div style="background:var(--teal);color:#fff;padding:14px 6px;font-weight:800;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;">4</div>
+      <div style="padding:13px 16px;">
+        <b>Red de co-ocurrencia</b>
+        <p style="margin:6px 0 4px;font-size:13.5px;color:var(--mute);">Menú <b>Networks</b> → <b>Co-occurrence Network</b></p>
+        <div style="background:var(--tealL);border-radius:8px;padding:9px 12px;font-size:13px;">
+          Field: <b>Author Keywords (DE)</b> · Min. ocurrencias: <b>3</b> · N nodos: <b>30</b> · Clustering: <b>Louvain</b> · Normalización: <b>Association</b>
+        </div>
+        <p style="margin:6px 0 0;font-size:13px;color:var(--mute);">Exporta la imagen con el botón de descarga. ¿Cuántos clústeres hay? ¿Qué palabras conectan grupos distintos?</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--border);">
+      <div style="background:var(--teal);color:#fff;padding:14px 6px;font-weight:800;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;">5</div>
+      <div style="padding:13px 16px;">
+        <b>Mapa temático</b>
+        <p style="margin:6px 0 4px;font-size:13.5px;color:var(--mute);">Menú <b>Conceptual Structure</b> → <b>Thematic Map</b></p>
+        <div style="background:var(--tealL);border-radius:8px;padding:9px 12px;font-size:13px;">
+          Field: <b>Author Keywords (DE)</b> · Min. ocurrencias: <b>3</b> · N palabras: <b>30</b> · Clustering: <b>Louvain</b> · Normalización: <b>Association</b>
+        </div>
+        <p style="margin:6px 0 0;font-size:13px;color:var(--mute);">Exporta PNG. ¿Dónde está tu tema central? ¿Es motor, nicho, emergente o transversal?</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:44px 1fr;">
+      <div style="background:var(--amber);color:#fff;padding:14px 6px;font-weight:800;font-size:16px;text-align:center;display:flex;align-items:center;justify-content:center;">6</div>
+      <div style="padding:13px 16px;">
+        <b>Evolución temática <span style="font-weight:400;font-size:12px;color:var(--mute);">(paso extra)</span></b>
+        <p style="margin:6px 0 0;font-size:13.5px;color:var(--mute);">Para esto necesitas dividir tu corpus en dos períodos. Pide el script <b>EpiGene_corpus_temporal.R</b> como modelo — solo cambia el nombre de tu archivo y el año de corte. Genera dos archivos <code>.RData</code> y cárgalos en <b>Conceptual Structure → Thematic Evolution</b>.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="background:var(--amberL);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 24px;font-size:14px;">
+    <b>Si algo no carga o la red sale vacía:</b> revisa que el archivo tenga la columna de palabras clave (<b>DE</b> o <b>ID</b>). Muchos artículos de Scopus no incluyen keywords del autor — en ese caso usa <b>Keywords Plus (ID)</b> en lugar de DE.
+  </div>
+
   <div class="btnrow"><a href="leccion4.html">← Sesión 4</a><a href="index.html">Aula</a><a href="leccion6.html">Sesión 6 →</a></div>
   <p class="foot">Visualizaciones con fines didácticos · corpus real Genes/Epilepsia · análisis preparado antes de clase.</p>
 </div>
