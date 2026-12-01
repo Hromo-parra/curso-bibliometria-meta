@@ -86,14 +86,14 @@
   <div class="hero">
     <div class="kick">Sesión 6 · tronco común · antes de la clase</div>
     <h1>Meta-análisis y cierre del curso</h1>
-    <p>Hoy aprendes a leer un forest plot, entender cuándo los estudios concuerdan y cuándo un meta-análisis es confiable. Después cerramos el curso con una reflexión colectiva.</p>
+    <p>Antes de clase, revisa cómo se lee un forest plot. En vivo aprenderás a construir uno desde cero: extraerás datos de estudios simulados, calcularás el primer efecto con el profesor y combinarás los resultados.</p>
   </div>
 
   <div class="goals">
     <h2>Al terminar sabrás</h2>
     <ul style="margin:0;padding-left:18px;">
       <li class="body">Qué es un meta-análisis y en qué se diferencia de una revisión narrativa.</li>
-      <li class="body">Leer un <b>forest plot</b> sin calcular nada.</li>
+      <li class="body">Leer un <b>forest plot</b> y, durante la práctica, construirlo a partir de medias, desviaciones estándar y tamaños de muestra.</li>
       <li class="body">Qué significa <b>I²</b> en palabras simples.</li>
       <li class="body">Cuándo un meta-análisis es confiable y cuándo hay que desconfiar.</li>
     </ul>
@@ -103,7 +103,14 @@
     <b>Punto de partida:</b> en la Sesión 5 formulaste una pregunta a partir de tu mapa temático — algo como <em>"¿El [factor] afecta [resultado] en [población]?"</em> Esa es una <b>pregunta PICO</b>. Esta sesión te enseña qué hacer con ella: cómo saber si ya existe un meta-análisis que la respondió y cómo leerlo críticamente.
   </div>
   <div style="background:var(--amberL);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:10px 16px;margin:0 0 24px;font-size:13.5px;">
-    <b>Lo que aprenderás en esta sesión:</b> a <em>leer e interpretar</em> meta-análisis, no a correr uno. Producir un meta-análisis propio requiere meses de extracción de datos de cada artículo — eso es trabajo de tesis, no de un curso.
+    <b>Dos momentos distintos:</b> aquí aprendes a leer una síntesis. En clase ejecutarás un metaanálisis con fichas simuladas. La práctica no sustituye la búsqueda, selección y evaluación del riesgo de sesgo de una revisión real.
+  </div>
+
+  <div id="practica-metaanalisis" class="mini teal" style="margin:0 0 22px;padding:16px 18px;">
+    <h2 style="font-size:20px;margin:0 0 6px;">Práctica en vivo · Del estudio al forest plot</h2>
+    <p><b>75 min · Desde cero · Sin instalar software ni usar IA.</b></p>
+    <p>Primero construimos el renglón A juntos: diferencia de medias, error estándar e intervalo. Hacemos B con guía. Después, cada equipo extrae los datos restantes, genera su gráfica, descarga su matriz y prueba qué cambia al retirar un estudio.</p>
+    <p style="margin-bottom:0;"><a href="practica-metaanalisis.html"><b>Abrir la práctica interactiva →</b></a></p>
   </div>
 
   <!-- META-ANÁLISIS INTRO -->
@@ -142,7 +149,7 @@
   <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:8px 0 16px;">
     <div style="display:grid;grid-template-columns:auto 1fr;border-bottom:1px solid var(--border);">
       <div style="background:var(--teal);color:#fff;padding:10px 14px;font-weight:800;font-size:13px;display:flex;align-items:center;white-space:nowrap;">Encontré<br>meta-análisis</div>
-      <div style="padding:10px 14px;font-size:14px;"><b>Léelo críticamente.</b> El resto de esta lección te enseña exactamente eso: qué significa el forest plot, el I², el funnel plot. Eso es lo que haremos hoy.</div>
+      <div style="padding:10px 14px;font-size:14px;"><b>Léelo críticamente.</b> La lectura previa te ayuda a entender el forest plot, I² y el funnel plot. En clase construirás una gráfica con datos simulados para entender de dónde salen sus números.</div>
     </div>
     <div style="display:grid;grid-template-columns:auto 1fr;border-bottom:1px solid var(--border);">
       <div style="background:var(--amber);color:#fff;padding:10px 14px;font-weight:800;font-size:13px;display:flex;align-items:center;white-space:nowrap;">Solo revisiones<br>narrativas</div>
@@ -158,9 +165,9 @@
   <!-- FOREST PLOT -->
   <h2 class="sec">El forest plot — cómo leerlo</h2>
   <div style="background:var(--soft);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:11px 16px;margin:0 0 14px;font-size:14px;">
-    <b>¿De dónde sale esto?</b> No lo produces tú. Cuando busques en PubMed un meta-análisis sobre tu pregunta PICO, el artículo ya lo incluye — es una figura estándar en cualquier meta-análisis publicado. Esta demo simula lo que verías en ese artículo para que puedas interpretarlo cuando llegue.
+    <b>¿De dónde sale esto?</b> Un metaanálisis publicado puede incluir esta figura para mostrar los efectos de cada estudio y el resumen. Esta demo sirve para leerla; en la <a href="#practica-metaanalisis">práctica en vivo</a> construirás la tuya con datos extraídos de fichas simuladas.
   </div>
-  <p class="body">Cada línea horizontal es un estudio. El <b>cuadrado</b> es su resultado y el <b>tamaño del cuadrado</b> indica cuántos participantes tuvo. La <b>línea horizontal</b> es el intervalo de incertidumbre. El <b>diamante</b> al final combina todos.</p>
+  <p class="body">Cada línea horizontal es un estudio. El <b>cuadrado</b> es su resultado y el <b>tamaño del cuadrado</b> suele representar el peso estadístico del estudio, no directamente su número de participantes. La <b>línea horizontal</b> es el intervalo de incertidumbre. El <b>diamante</b> al final combina todos.</p>
   <p class="body">La línea vertical en el centro es el "sin efecto" (efecto = 0). Si el intervalo de un estudio <b>no toca esa línea</b>, el resultado es estadísticamente significativo para ese estudio.</p>
 
   <div class="mini coral" style="margin-bottom:12px;"><p><b>¿De dónde salieron los Estudios A, B, C, D y E?</b> Son datos <b>ficticios creados para esta demo</b>. No los busques en Scopus — no existen. En un meta-análisis real, cada fila viene de un artículo publicado del que el investigador extrajo manualmente: el número de participantes (N), el tamaño del efecto (d) y el error estándar (SE). Ese proceso de extracción puede tomar semanas por artículo.</p></div>
@@ -286,40 +293,11 @@
 
   <!-- AGENDA -->
   <h2 class="sec">En la sesión en vivo · agenda</h2>
-  <p style="font-size:13.5px;color:var(--mute);margin:0 0 8px;">Lo de abajo es para el profesor y para que sepas qué vas a ver en clase. El trabajo en casa ya lo terminaste.</p>
-  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:10px 0 24px;">
-    <div style="display:grid;grid-template-columns:68px 1fr;border-bottom:1px solid var(--border);">
-      <div style="background:var(--indigo);color:#fff;padding:12px 6px;font-weight:800;font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center;">9:00</div>
-      <div style="padding:11px 14px;"><b>¿Qué es un meta-análisis?</b> <span style="color:var(--mute);font-size:12px;">· 15 min</span><br><span style="font-size:13px;color:var(--mute);">PICO · diferencia con revisión narrativa · cuándo se hace y cuándo no.</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:68px 1fr;border-bottom:1px solid var(--border);">
-      <div style="background:var(--teal);color:#fff;padding:12px 6px;font-weight:800;font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center;">9:15</div>
-      <div style="padding:11px 14px;"><b>Forest plot</b> <span style="color:var(--mute);font-size:12px;">· 20 min</span><br><span style="font-size:13px;color:var(--mute);">Leer cada línea · el diamante · demo interactiva · cuadrado grande = muestra grande.</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:68px 1fr;border-bottom:1px solid var(--border);">
-      <div style="background:var(--teal);color:#fff;padding:12px 6px;font-weight:800;font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center;">9:35</div>
-      <div style="padding:11px 14px;"><b>Heterogeneidad e I²</b> <span style="color:var(--mute);font-size:12px;">· 15 min</span><br><span style="font-size:13px;color:var(--mute);">La tabla de colores · mover los estudios en la demo · ¿qué le pasa al diamante?</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:68px 1fr;border-bottom:1px solid var(--border);">
-      <div style="background:var(--indigo);color:#fff;padding:12px 6px;font-weight:800;font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center;">9:50</div>
-      <div style="padding:11px 14px;"><b>Efectos fijos vs. aleatorios</b> <span style="color:var(--mute);font-size:12px;">· 15 min</span><br><span style="font-size:13px;color:var(--mute);">¿El simple o el honesto? · cambiar modelo en la demo · cuándo usar cada uno.</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:68px 1fr;border-bottom:1px solid var(--border);">
-      <div style="background:var(--amber);color:#fff;padding:12px 6px;font-weight:800;font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center;">10:05</div>
-      <div style="padding:11px 14px;"><b>Funnel plot y sesgo de publicación</b> <span style="color:var(--mute);font-size:12px;">· 10 min</span><br><span style="font-size:13px;color:var(--mute);">El cajón de los negativos · funnel asimétrico = señal para investigar, no prueba.</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:68px 1fr;border-bottom:1px solid var(--border);">
-      <div style="background:var(--coral);color:#fff;padding:12px 6px;font-weight:800;font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center;">10:15</div>
-      <div style="padding:11px 14px;"><b>IA crítica en investigación</b> <span style="color:var(--mute);font-size:12px;">· 15 min</span><br><span style="font-size:13px;color:var(--mute);">Qué puede y qué no puede hacer la IA · cómo declarar su uso · expediente reproducible.</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:68px 1fr;border-bottom:1px solid var(--border);">
-      <div style="background:var(--amber);color:#fff;padding:12px 6px;font-weight:800;font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center;">10:30</div>
-      <div style="padding:11px 14px;"><b>Reflexión de cierre</b> <span style="color:var(--mute);font-size:12px;">· 20 min</span><br><span style="font-size:13px;color:var(--mute);">Cada estudiante en voz alta: ¿en tu tema de tesis qué pregunta bibliométrica o de meta-análisis te harías? · respuesta breve, el profesor comenta.</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:68px 1fr;">
-      <div style="background:var(--night);color:#fff;padding:12px 6px;font-weight:800;font-size:13px;text-align:center;display:flex;align-items:center;justify-content:center;">10:50</div>
-      <div style="padding:11px 14px;"><b>Cierre del curso</b> <span style="color:var(--mute);font-size:12px;">· 10 min</span><br><span style="font-size:13px;color:var(--mute);">Lo que se llevan: distinguir enfoques · corpus trazable · interpretar con cautela · documentar · verificar la IA.</span></div>
-    </div>
+  <div class="mini indigo" style="margin:10px 0 24px;">
+    <p><b>09:00–09:10</b> · Recuperar la pregunta PICO y distinguir lectura de ejecución.</p>
+    <p><b>09:10–10:25</b> · <a href="practica-metaanalisis.html">Taller práctico</a>: primer estudio con el profesor, segundo guiado y resto por equipo. Guardar matriz y forest plot.</p>
+    <p><b>10:25–10:45</b> · Comparar gráficas, sensibilidad y límites. Aplicar el flujo al PICO propio sin inventar datos.</p>
+    <p><b>10:45–11:00</b> · Expediente reproducible, uso crítico de IA y cierre.</p>
   </div>
 
   <!-- VOCABULARIO -->
