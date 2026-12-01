@@ -103,7 +103,7 @@
     <b>Punto de partida:</b> en la Sesión 5 formulaste una pregunta a partir de tu mapa temático — algo como <em>"¿El [factor] afecta [resultado] en [población]?"</em> Esa es una <b>pregunta PICO</b>. Esta sesión te enseña qué hacer con ella: cómo saber si ya existe un meta-análisis que la respondió y cómo leerlo críticamente.
   </div>
   <div style="background:var(--amberL);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:10px 16px;margin:0 0 24px;font-size:13.5px;">
-    <b>Ruta de aprendizaje:</b> si no sabes qué es un forest plot, <a href="#leer-forest">lee la explicación y mueve la demo</a>. Pasa luego al taller, donde tú obtienes los números. El laboratorio es opcional. Ninguna demo sustituye una revisión sistemática.
+    <b>Ruta de aprendizaje:</b> si no sabes qué es un forest plot, <a href="#leer-forest">lee la explicación y mueve la demo</a>. Pasa luego al taller, donde tú obtienes los números, o abre la <a href="#ruta-aplicada">ruta aplicada a tu propia pregunta</a>. El laboratorio es opcional. Si ya tienes tu pregunta, ve a <a href="#desde-cero">hacer un metaanálisis desde estudios primarios</a>. Ninguna demo sustituye una revisión sistemática.
   </div>
 
   <div id="practica-metaanalisis" class="mini teal" style="margin:0 0 22px;padding:16px 18px;">
@@ -163,7 +163,7 @@
     </div>
     <div style="display:grid;grid-template-columns:auto 1fr;">
       <div style="background:var(--coral);color:#fff;padding:10px 14px;font-weight:800;font-size:13px;display:flex;align-items:center;white-space:nowrap;">No encontré<br>nada</div>
-      <div style="padding:10px 14px;font-size:14px;"><b>Eso no invalida tu PICO — lo convierte en una oportunidad.</b> Declarar que no existe evidencia sintética para tu pregunta es un hallazgo bibliométrico valioso y publicable.</div>
+      <div style="padding:10px 14px;font-size:14px;"><b>No te detengas aquí.</b> <a href="#desde-cero">Cambia a estudios primarios y sigue la ruta para hacer tu propio metaanálisis</a>. Si no puedes combinar, explica por qué.</div>
     </div>
   </div>
   <div class="mini amber"><p><b>Nota:</b> PICO no es exclusivo del meta-análisis. Puedes usarlo para estructurar cualquier búsqueda sistemática: una revisión narrativa, un estudio de alcance (scoping review) o tu marco teórico de tesis.</p></div>
@@ -233,23 +233,64 @@
   </div>
   <div class="mini amber" style="margin-top:4px;"><p><b>Ojo:</b> un funnel asimétrico <b>no prueba</b> que falten estudios ni que haya fraude — solo lo hace <b>sospechar</b>. Es una señal para investigar.</p></div>
 
-  <!-- SI NO ENCUENTRAS META-ANÁLISIS -->
-  <h2 class="sec">¿Qué hago si no existe un meta-análisis para mi PICO?</h2>
-  <p class="body">Es la pregunta más frecuente — y la respuesta sorprende a muchos:</p>
-  <div style="background:var(--soft);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 14px;font-size:14.5px;">
-    <b>No haber meta-análisis no invalida tu pregunta. Es un hallazgo.</b><br>
-    Significa que nadie ha sintetizado todavía la evidencia sobre ese tema. Declararlo con rigor — mostrando qué buscaste, en qué bases, con qué filtros, y cuántos estudios encontraste pero sin síntesis estadística — es una contribución académica real.
-  </div>
-  <div class="two">
-    <div class="mini teal">
-      <h3>Lo que sí puedes producir</h3>
-      <p>Una <b>revisión bibliométrica estructurada</b>: búsqueda documentada + Bradford + mapa temático + pregunta PICO + declaración de vacío de evidencia. Es publicable como artículo de revisión.</p>
+  <!-- RUTA PICO PROPIA -->
+  <h2 id="desde-cero" class="sec">No encontraste un metaanálisis: haz el tuyo desde los estudios primarios</h2>
+  <p class="body"><b>Que no encuentres una revisión previa no te impide hacer una.</b> Tampoco significa que falten estudios primarios. Cambia la búsqueda: ya no buscas metaanálisis, buscas investigaciones que midieron el resultado de tu pregunta.</p>
+  <ol class="body" style="padding-left:24px;line-height:1.65">
+    <li><b>Define qué entra antes de buscar.</b> Escribe población, intervención/exposición, comparador, resultado, diseño y momento de medición. Ejemplo del taller: universitarios, taller de sueño vs. lista de espera, latencia en minutos a cuatro semanas, ensayos de grupos independientes.</li>
+    <li><b>Busca los estudios que generaron los datos.</b> Quita <code>meta-analysis[pt]</code>. Para ensayos de intervención, una búsqueda exploratoria podría empezar con <code>(student*[tiab] OR universit*[tiab]) AND (sleep[tiab] OR insomnia[tiab]) AND (intervention*[tiab] OR training[tiab])</code>. No es una estrategia exhaustiva: amplía sinónimos y fuentes, y guarda base, fecha, ecuación, filtros y recuento.</li>
+    <li><b>Selecciona los estudios, no los resultados que te gustan.</b> Quita duplicados, revisa título/resumen y luego texto completo. Anota el motivo de exclusión. Dos artículos del mismo ensayo no son dos efectos independientes. En un trabajo formal, define un proceso de revisión y evalúa el riesgo de sesgo con una herramienta apropiada al diseño.</li>
+    <li><b>Extrae una comparación independiente por fila.</b> Busca tablas de resultados y suplementos. Registra DOI o enlace, tabla/página, grupos, desenlace, unidad y tiempo. Si una DE falta, deja vacío y anota qué falta; no pongas cero. Conserva ese estudio en el inventario y verifica si puedes obtener el dato o derivarlo con un método justificado.</li>
+    <li><b>Elige la medida antes de combinar.</b> Misma unidad: diferencia de medias; mismo constructo en escalas distintas: g de Hedges con el mismo sentido de escala; correlaciones comparables: r y n; eventos: conteos 2×2 para OR cuando sea apropiado. No mezcles estas medidas ni comparaciones dependientes como si fueran independientes.</li>
+    <li><b>Calcula, grafica e interpreta.</b> Si al menos dos estudios independientes responden una pregunta suficientemente similar y tienes datos utilizables, <a href="#meta-lab-pro">captura tus filas en el laboratorio</a> y justifica el modelo. Guarda matriz y gráfica; reporta efecto combinado, IC, heterogeneidad y límites. Si hay cero, uno o estudios no comparables, <b>no calcules un efecto combinado</b>: describe por separado lo encontrado y el motivo.</li>
+  </ol>
+  <div class="mini teal"><p><b>Tu primer paso hoy:</b> toma un texto completo, intenta rellenar una fila y anota de dónde viene cada cifra. Dos filas válidas te permiten practicar el cálculo; no hacen por sí solas una revisión sistemática.</p>
+  <p><a href="plantilla-extraccion-pico.tsv" download><b>Descargar plantilla de búsqueda, selección y extracción</b></a> · <a href="practica-metaanalisis.html">Ensayar antes con el ejemplo guiado</a>.</p></div>
+  <p class="body"><small>Manual Cochrane: <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04">búsqueda y selección</a> · <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05">extracción</a> · <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">síntesis estadística</a> · <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12">alternativas cuando no es apropiado combinar</a>.</small></p>
+
+  <section id="ruta-aplicada" class="mini indigo" style="padding:18px 20px;margin:18px 0">
+    <h2 style="font-size:21px;margin-top:0">Ruta aplicada · De tu tema a tu propio metaanálisis</h2>
+    <p>No es una sesión adicional. Haz estos cuatro pasos en orden y guarda lo que produzcas. El taller inicial resuelto sigue disponible si es tu primer forest plot.</p>
+    <ol><li><a href="#modulo-a-pico">Del mapa de Biblioshiny a tu pregunta</a></li><li><a href="#modulo-d-extraccion">Practica la extracción antes de calcular</a></li><li><a href="#modulo-b-protocolo">Prepara los datos y comprueba qué cambia</a></li><li><a href="#meta-lab-pro">Calcula, grafica y redacta</a></li></ol>
+  </section>
+  <section id="modulo-a-pico">
+    <h2 class="sec">1. Del mapa a una pregunta que puedas probar</h2>
+    <p class="body">Para practicar, toma un corpus acotado de 15–30 registros y guarda la búsqueda y los filtros. Abre el mapa temático o la coocurrencia en <a href="leccion5.html">Biblioshiny</a> y escribe una sola relación que quieras estudiar. El mapa sirve para elegir un tema, no para decidir qué estudios entran al cálculo ni para demostrar que exista una brecha.</p>
+    <p class="body">Si evalúas una intervención, escribe quién participa, qué recibe, con qué se compara, qué resultado te interesa y cuándo se mide (PICO). Si tu pregunta es correlacional, define población, exposición/predictor y desenlace; no inventes un grupo control.</p>
+    <details class="mini teal"><summary><strong>Ejemplo resuelto: calidad del sueño y memoria de trabajo</strong></summary>
+    <p><b>Ejemplo enteramente simulado.</b> Supón que un mapa de 25 registros sugiere esa relación. Pregunta: en adultos sanos, ¿mejor calidad de sueño se asocia con mayor rendimiento en una prueba de memoria de trabajo? Define que mayor puntuación signifique mejor sueño y mejor rendimiento. Si una escala se orienta al revés, documenta y armoniza el signo antes de calcular.</p>
+    <p>Para el ejercicio, cuatro muestras independientes reportan r y n: (0.34, 80), (0.28, 110), (0.45, 65) y (0.12, 140). No son artículos reales ni representan resultados de una búsqueda. Selecciona «Correlación» y «Agregar datos sintéticos» en el laboratorio para reproducirlos.</p></details>
+    <p class="body"><b>Si no encontraste ningún metaanálisis previo:</b> <a href="#desde-cero">cambia de búsqueda, selecciona estudios primarios y arma tu matriz</a>. La búsqueda pequeña de clase no sustituye una estrategia exhaustiva.</p>
+  </section>
+  <section id="modulo-d-extraccion">
+    <h2 class="sec">2. Practica la extracción antes de calcular</h2>
+    <p class="body">Los dos casos son simulados. Anota los datos en papel o en la plantilla; luego abre cada solución.</p>
+    <div class="two">
+      <div class="mini indigo"><h3>Caso 1 · Correlación</h3>
+      <p>En 92 universitarios, la relación entre horas de sueño y memoria de trabajo fue r = 0.37, p &lt; 0.001. ¿Qué dos cifras van al laboratorio?</p>
+      <details><summary>Ver solución</summary><p><b>r = 0.37 y n = 92.</b> El valor p no mide el tamaño del efecto.</p></details></div>
+      <div class="mini teal"><h3>Caso 2 · Medias</h3>
+      <p>Intervención: n = 28, media = 16.4, DE = 2.9. Control: n = 30, media = 13.8, DE = 3.1, EE = 0.57. ¿Qué cifras copias? ¿Qué cifra dejas fuera?</p>
+      <details><summary>Ver solución</summary><p><b>28, 16.4, 2.9</b> y <b>30, 13.8, 3.1</b>. El EE de 0.57 no va en la columna DE. Si todos miden en la misma unidad, la diferencia de medias es 16.4 − 13.8 = 2.6 unidades.</p></details></div>
     </div>
-    <div class="mini amber">
-      <h3>Lo que necesitarías para un meta-análisis</h3>
-      <p>Al menos 3–5 estudios comparables (mismo PICO, mismo diseño, mismo tipo de dato). Si no existen, tu aportación es <b>documentar ese vacío</b> y señalar la oportunidad.</p>
+  </section>
+  <section id="modulo-b-protocolo">
+    <h2 class="sec">3. Extrae, compara y prueba la sensibilidad</h2>
+    <ul class="body"><li><b>Medias:</b> n, media y desviación estándar por grupo.</li><li><b>Correlación:</b> r de Pearson y n de esa comparación, no el total de participantes si difiere.</li><li><b>Odds ratio:</b> eventos y no eventos en cada grupo. Una celda cero requiere un método apropiado; este laboratorio no imputa.</li></ul>
+    <p class="body">Con 3–5 estudios compatibles puedes practicar <em>leave-one-out</em>: guarda el resultado completo y quita un estudio a la vez, sin borrar datos. Compara tamaño, dirección, intervalo, I² y τ². Un cambio grande te pide investigar comparabilidad o riesgo de sesgo; no justifica excluir un estudio por conveniencia. Con solo dos, al quitar uno ya no hay metaanálisis.</p>
+    <div class="mini teal"><h3>Antes de cerrar, revisa:</h3>
+      <p><label><input type="checkbox"> Mis datos corresponden a estudios independientes y a una sola medida, desenlace y tiempo comparables.</label></p>
+      <p><label><input type="checkbox"> Revisé el IC frente al valor nulo: 0 para medias y correlación, 1 para OR.</label></p>
+      <p><label><input type="checkbox"> Guardé el resultado principal y anoté qué cambió en la sensibilidad.</label></p>
+      <p><label><input type="checkbox"> Identifiqué una limitación real y guardé de dónde sale cada cifra.</label></p>
     </div>
-  </div>
+  </section>
+  <section id="meta-lab-pro">
+    <h2 class="sec">4. Haz el metaanálisis y escribe qué encontraste</h2>
+    <p class="body">El laboratorio está aquí mismo. Puedes desmarcar estudios sin borrar sus filas, comparar las omisiones individuales y usar el borrador como punto de partida, no como conclusión automática.</p>
+    <iframe title="Laboratorio de metaanálisis y sensibilidad" id="lab-aplicado" src="laboratorio-metaanalisis.html?integrado=1" loading="lazy" style="display:block;width:100%;height:1200px;border:1px solid var(--border);border-radius:14px;background:white"></iframe>
+    <p class="body"><a href="laboratorio-metaanalisis.html">Abrir laboratorio en una pestaña aparte</a></p>
+  </section>
 
   <!-- IA CRÍTICA -->
   <h2 class="sec">IA en la investigación — usarla bien</h2>
@@ -320,13 +361,13 @@
 
   <!-- LO QUE YA PUEDES PUBLICAR -->
   <h2 class="sec">Lo que ya puedes publicar con este curso</h2>
-  <p class="body">Aunque no hagas un meta-análisis, el trabajo que aprendiste en este curso es suficiente para una publicación académica. Esto se llama <b>revisión bibliométrica estructurada</b>:</p>
+  <p class="body">Si no corresponde combinar estudios, una <b>revisión bibliométrica estructurada</b> puede ser otro producto, con una pregunta y métodos propios. Su publicabilidad no es automática:</p>
   <div class="check-list">
     <div class="it"><span class="dot" style="background:var(--teal);"></span><div><b>Estrategia de búsqueda documentada</b> — base, fecha, términos, filtros y N de resultados. Reproducible.</div></div>
     <div class="it"><span class="dot" style="background:var(--teal);"></span><div><b>Análisis Bradford</b> — revistas core de tu campo. Dónde se publica la investigación de tu tema.</div></div>
     <div class="it"><span class="dot" style="background:var(--teal);"></span><div><b>Mapa temático</b> — clústeres Motor, Niche, Basic, Emerging. Dónde está el conocimiento establecido y dónde las brechas.</div></div>
     <div class="it"><span class="dot" style="background:var(--teal);"></span><div><b>Pregunta PICO derivada del mapa</b> — formulada a partir del hueco temático que identificaste.</div></div>
-    <div class="it"><span class="dot" style="background:var(--indigo);"></span><div><b>Declaración de vacío de evidencia</b> — no existe meta-análisis para esta PICO → es una brecha documentada con metodología sistemática.</div></div>
+    <div class="it"><span class="dot" style="background:var(--indigo);"></span><div><b>Alcance de la búsqueda</b> — no se identificó una síntesis para esta PICO dentro de las fuentes, fechas y filtros documentados. Eso no prueba que no exista una síntesis ni que no haya estudios primarios.</div></div>
   </div>
   <div class="mini indigo"><p>Revistas de psicología, neurociencias y áreas clínicas publican regularmente este tipo de artículos de revisión. El expediente reproducible que armaste en este curso es exactamente la carpeta de datos suplementarios que esas revistas piden.</p></div>
 
@@ -447,5 +488,11 @@
   render();upd();
 })();
 </script>
-</body>
+<script>
+(() => {const frame=document.getElementById('lab-aplicado');if(!frame)return;frame.addEventListener('load',()=>{try{
+ const doc=frame.contentDocument,node=doc.querySelector('main');
+ const resize=()=>{frame.style.height=Math.max(550,Math.ceil(node.getBoundingClientRect().height)+28)+'px';};
+ resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(node);
+}catch{}});})();
+</script></body>
 </html>

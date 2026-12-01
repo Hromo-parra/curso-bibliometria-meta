@@ -6,25 +6,34 @@
 </style>
 <main>
 <nav><a href="leccion6.html#practica-metaanalisis">← Volver a la lección 6</a></nav>
-<header><div class="tag">Lección 6 · Para después del taller</div><h1>Laboratorio de tamaños del efecto</h1><p>Una medida por análisis. Captura los datos agregados de estudios independientes y construye su forest plot. Los ejemplos son sintéticos; no contienen resultados reales.</p></header>
+<header><div class="tag">Lección 6 · Para después del taller</div><h1>Laboratorio de tamaños del efecto</h1><p>Aprende a pasar del resultado de cada estudio a una respuesta conjunta: <b>de qué tamaño es el efecto, hacia dónde va, qué tan incierto es y cuánto depende de un estudio</b>. Los ejemplos son inventados para practicar; no son evidencia clínica.</p></header>
 <section>
 <h2>1. Elige qué vas a combinar</h2>
-<p class="note"><b>Primer intento.</b> Elige una medida y pulsa «Agregar datos sintéticos». Mantén el modelo inicial, calcula y localiza la línea nula. Cambia solo el modelo, vuelve a calcular y compara el diamante y su intervalo. Después prueba otra medida o captura tus propios datos, nunca mezclados con los ejemplos.</p>
-<div class="controls"><label for="measure"><b>Medida</b></label><select id="measure"><option value="g">Medias · g de Hedges</option><option value="r">Correlación · r de Pearson</option><option value="or">Eventos · odds ratio (tabla 2×2)</option></select></div>
+<p class="note"><b>Empieza con minutos, no con fórmulas.</b> La pregunta es: a las cuatro semanas, ¿el taller cambia el tiempo promedio que tardan en dormirse, frente a la lista de espera? Elige <b>Diferencia de medias</b>, lee la ficha de ejemplo, carga los datos sintéticos y calcula. Después compara modelos con esos mismos datos. Cambia de medida solo cuando cambie la pregunta.</p>
+<ul><li><b>Diferencia de medias:</b> ¿cuántos minutos separan a los grupos si todos miden en minutos?</li><li><b>g de Hedges:</b> ¿de qué tamaño es la diferencia si varios estudios miden lo mismo y en la misma dirección, pero con escalas distintas? Se expresa en unidades de desviación estándar, no en minutos ni puntos de un test.</li><li><b>r de Pearson:</b> ¿qué tan relacionadas están dos variables numéricas? Describe asociación lineal, no causalidad.</li><li><b>Odds ratio (OR):</b> ¿cómo se comparan las odds de un desenlace de sí/no entre dos grupos?</li></ul>
+<div class="controls"><label for="measure"><b>Medida</b></label><select id="measure"><option selected value="dm">Medias · diferencia de medias en unidades originales</option><option value="g">Medias · g de Hedges</option><option value="r">Correlación · r de Pearson</option><option value="or">Eventos · odds ratio (tabla 2×2)</option></select></div>
 <p id="explain" class="note"></p>
 <h2>2. Captura una fila por comparación independiente</h2>
-<p><small>Usa un nombre breve y datos agregados. Se aceptan coma o punto decimal. Los datos quedan en esta pestaña y no se envían ni se guardan al cerrar.</small></p>
+<p>Una fila representa una muestra independiente para la pregunta que elegiste. No cuentes dos veces a las mismas personas, aunque encuentres dos publicaciones. No inventes datos faltantes ni escribas cero para reemplazarlos.</p>
+<div id="worked" class="note"></div>
+<p><small>Usa datos resumidos, no expedientes individuales. Se aceptan coma o punto decimal. La página no guarda ni entrega tus datos al cerrar: descarga tu gráfica antes de salir.</small></p>
 <div class="scroll"><table aria-label="Datos por estudio"><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div class="controls"><button type="button" id="add" class="secondary">Agregar fila vacía</button><button type="button" id="sample" class="secondary">Agregar datos sintéticos</button></div>
-<h2>3. Elige el modelo y calcula</h2>
+<h2>3. Decide qué promedio quieres estimar</h2>
+<p><b>Efecto común:</b> parte de que los estudios comparables estiman un mismo efecto subyacente. Sus resultados pueden diferir por azar muestral. Piensa en varios equipos intentando medir la misma distancia.</p>
+<p><b>Efectos aleatorios:</b> admite que el efecto real puede variar entre estudios, por ejemplo, si el taller tiene distinta duración. Estima el promedio de esos efectos y usa τ² para representar cuánta variación hay entre ellos. Si τ² se estima en 0, aquí ambos modelos dan el mismo resultado; eso no prueba que todos los efectos sean idénticos.</p>
+<p><b>Para aprender:</b> mantén las mismas filas, calcula con cada modelo y compara el centro y el ancho del diamante. En un trabajo real justifica tu elección de antemano; no elijas el modelo que te dé «significancia».</p>
 <div class="controls"><label for="model"><b>Modelo</b></label><select id="model"><option value="random">Efectos aleatorios · DerSimonian–Laird</option><option value="fixed">Efecto común (fijo)</option></select><button type="button" id="run">Calcular y trazar</button><button type="button" id="save" disabled class="secondary">Descargar gráfica SVG</button></div>
 <p id="status" class="alert" role="alert"></p>
 <div id="results" aria-live="polite"></div><div id="plot" class="chart"></div>
 </section>
-<section><h2>4. Interpreta y comprueba</h2>
-<details><summary>¿Por qué el valor nulo del OR es 1 y no 0?</summary><p>Si las odds son iguales en ambos grupos, su cociente es 1; en la escala de cálculo, log(1) = 0. En g y r, en cambio, el valor nulo que se muestra es cero.</p></details><p>El cuadrado representa el efecto y su área refleja el peso. La barra es el intervalo del estudio y el diamante, el efecto combinado con su intervalo. La línea nula es <b>0 para g y r</b>, y <b>1 para OR</b>. En OR la distancia en el eje es logarítmica.</p>
+<section><h2>4. Lee el forest plot y escribe qué aprendiste</h2>
+<p><b>Ejemplo de lectura, ficha A:</b> el estudio estima que el taller se asocia con 3 minutos menos para dormirse que la lista de espera (−3.00 min; IC 95% aproximado [−5.53, −0.47]). El intervalo queda del lado de menos minutos; no significa que todas las personas mejoraron 3 minutos. La ficha B también estima menos minutos, pero su intervalo [−4.51, 0.91] admite desde una reducción hasta un pequeño aumento: no es prueba de «ausencia de efecto».</p>
+<p><b>Chequeo:</b> con tus resultados, escribe una frase con el tamaño, la dirección y la incertidumbre. Luego quita un estudio a la vez: no buscas mejorar el resultado, sino saber cuánto depende de una sola fila. El programa te muestra el cambio; tú decides si sería importante para tu pregunta.</p>
+<details><summary>¿Por qué el valor nulo del OR es 1 y no 0?</summary><p>Ejemplo: si en cada grupo 20 personas mejoran y 80 no, las odds son 20/80 = 0.25 en ambos. Al dividir 0.25 entre 0.25 obtienes <b>1: no hay diferencia de odds</b>. Un OR mayor a 1 indica odds mayores del evento en la intervención; uno menor a 1, odds menores. ¿Eso favorece al taller? Depende de si el evento es deseable (mejoría) o indeseable (recaída). Para una resta de medias, en cambio, la igualdad se ve como 0. Para r, 0 indica ausencia de asociación lineal en esa escala. El laboratorio calcula OR en logaritmos (log de 1 = 0), pero muestra OR en su escala original.</p></details><p>El cuadrado representa el efecto y su área refleja el peso. La barra es el intervalo del estudio y el diamante, el efecto combinado con su intervalo. La línea nula es <b>0 para diferencia de medias, g y r</b>, y <b>1 para OR</b>. En OR la distancia en el eje es logarítmica.</p>
 <p>Los intervalos al 95% usan la aproximación normal. I² y τ² son inciertos con pocos estudios; un I² bajo no garantiza que sea razonable combinar los estudios. Este laboratorio no sirve para datos pareados, efectos dependientes ni eventos raros sin una estrategia adecuada.</p>
 <details><summary>Fórmulas y alcance</summary>
+<p><b>Diferencia de medias:</b> media de intervención menos media de control. Para grupos independientes, la varianza es DE₁²/n₁ + DE₂²/n₂.</p>
 <p><b>g de Hedges:</b> diferencia de medias dividida por la DE agrupada, con J ≈ 1−3/(4N−9) y varianza aproximada 1/n₁+1/n₂+g²/(2N). En el taller inicial se usa diferencia de medias en unidades originales porque todos miden en minutos; no son intercambiables.</p>
 <p><b>r:</b> se combina z de Fisher con varianza 1/(n−3); la figura vuelve a r. <b>OR:</b> se combina log(a·d/b·c), con varianza 1/a+1/b+1/c+1/d; la figura vuelve a OR. En este ejercicio no hay corrección automática de ceros: revisa el método y reporta cualquier exclusión.</p>
 <p><b>Modelos:</b> pesos 1/v para efecto común; 1/(v+τ²) para aleatorios, con τ² DerSimonian–Laird. El taller inicial usa Paule–Mandel, otro estimador de τ². Cambiar de estimador o de medida puede cambiar el resultado.</p>
@@ -33,9 +42,16 @@
 </main><script>
 'use strict';
 const methods={
+ dm:{label:'Diferencia de medias',fields:['n intervención','Media intervención','DE intervención','n control','Media control','DE control'],description:'Usa diferencia de medias cuando todos miden el mismo resultado en la misma unidad y dirección. Captura la DE, no el error estándar. Escribe la unidad en tu reporte.',examples:[[30,19,5,30,22,5],[40,21.2,6,38,23,6.2],[28,17.2,5,27,22,5.4]]},
  g:{label:'g de Hedges',fields:['n intervención','Media intervención','DE intervención','n control','Media control','DE control'],description:'Usa g si los estudios miden el mismo constructo con escalas distintas y una dirección comparable. Si todos usan una misma unidad interpretable, considera la diferencia de medias del taller inicial.',examples:[[30,15.4,3.2,30,12.1,3.1],[45,18.2,4.1,40,14,3.9],[25,10.5,2.8,25,9.8,2.7]]},
- r:{label:'r de Pearson',fields:['r de Pearson','n'],description:'Combina correlaciones de Pearson comparables de muestras independientes. Cada estudio necesita n mayor de 3 y −1 < r < 1.',examples:[[.42,85],[.35,120],[.58,60]]},
+ r:{label:'r de Pearson',fields:['r de Pearson','n'],description:'Combina correlaciones de Pearson comparables de muestras independientes. Cada estudio necesita n mayor de 3 y −1 < r < 1.',examples:[[.34,80],[.28,110],[.45,65],[.12,140]]},
  or:{label:'Odds ratio (OR)',fields:['Evento intervención (a)','Sin evento intervención (b)','Evento control (c)','Sin evento control (d)'],description:'Captura conteos de evento y no evento, no porcentajes. Este ejercicio requiere las cuatro celdas positivas; una celda cero requiere otro tratamiento metodológico.',examples:[[25,75,10,90],[40,60,20,80],[15,85,12,88]]}
+};
+const worked={
+ dm:'<b>Ficha A:</b> taller = 30 participantes, media 19 min, DE 5 min; espera = 30 participantes, media 22 min, DE 5 min. Captura 30, 19, 5 y 30, 22, 5. Restas solo las dos medias: 19 − 22 = −3 min. Los tamaños de grupo y las DE ayudan a calcular la precisión.',
+ g:'<b>En las seis columnas:</b> n es cuántas personas se analizaron, media es el promedio y DE es la desviación estándar (no el error estándar). Captura primero la intervención y luego el control. Ejemplo inventado: 30, 15.4, 3.2 y 30, 12.1, 3.1. Verifica antes qué significa un puntaje más alto; si una escala apunta al sentido opuesto, armoniza la dirección antes de combinar.',
+ r:'<b>¿De dónde sale r?</b> El artículo calcula r con dos medidas de cada persona, por ejemplo horas de sueño y puntaje de memoria de trabajo. Si la tabla informa «r de Pearson = 0.34, n = 80», copia 0.34 y 80: n cuenta a quienes tienen ambas medidas. Aquí 0.34 es sintético. Si solo ves un valor p, medias o una gráfica, no metas esos valores como r; tampoco sustituyas Pearson por Spearman sin un método justificado. La calculadora combina las r ya extraídas, no las obtiene de datos individuales.',
+ or:'<b>Evento</b> significa «sí ocurrió el desenlace definido». Ejemplo: mejoría a cuatro semanas según el mismo criterio en ambos grupos. En el taller, 25 mejoraron (<b>a</b>) y 75 no (<b>b</b>); en el control, 10 mejoraron (<b>c</b>) y 90 no (<b>d</b>). Captura 25, 75, 10, 90, no porcentajes ni totales. Las <b>odds</b> son sí/no: 25/75 y 10/90. Su cociente es el <b>OR = 3</b>: tres veces las odds de mejorar, no tres veces la probabilidad (25% frente a 10%). El nulo es <b>1</b> porque dos odds iguales divididas dan 1.'
 };
 function parsed(x){
  const s=String(x).trim().replace(',','.');
@@ -48,7 +64,11 @@ function effect(type,raw){
  if(a.some(x=>!Number.isFinite(x)||Math.abs(x)>1e9))throw Error('usa números finitos de magnitud no mayor a mil millones.');
  const int=(x,min)=>Number.isSafeInteger(x)&&x>=min;
  let y,v;
- if(type==='g'){
+ if(type==='dm'){
+  const [n1,m1,s1,n2,m2,s2]=a;
+  if(!int(n1,2)||!int(n2,2)||s1<0||s2<0)throw Error('n de cada grupo debe ser entero ≥ 2 y la DE no puede ser negativa.');
+  y=m1-m2;v=s1*s1/n1+s2*s2/n2;
+ }else if(type==='g'){
   const [n1,m1,s1,n2,m2,s2]=a;
   if(!int(n1,2)||!int(n2,2)||s1<0||s2<0)throw Error('n de cada grupo debe ser entero ≥ 2 y la DE no puede ser negativa.');
   const N=n1+n2,sd=Math.sqrt(((n1-1)*s1*s1+(n2-1)*s2*s2)/(N-2));
@@ -69,6 +89,7 @@ function effect(type,raw){
  return {y,v};
 }
 function fit(rows,random){
+ if(rows.length<2)throw Error('No se combina un estudio solo.');
  const sum=a=>a.reduce((x,y)=>x+y,0), w=rows.map(x=>1/x.v), sw=sum(w), avg=sum(rows.map((s,i)=>w[i]*s.y))/sw;
  const Q=sum(rows.map((s,i)=>w[i]*(s.y-avg)**2)), df=rows.length-1;
  // Pairwise denominator avoids cancellation for one dominant weight.
@@ -80,23 +101,24 @@ function fit(rows,random){
 if(typeof module==='object'&&module.exports)module.exports={effect,fit};
 if(typeof document!=='undefined'){
 const $=id=>document.getElementById(id), make=(tag,text)=>{const a=document.createElement(tag);if(text!=null)a.textContent=text;return a;};
-let type='g', saved=null, byMeasure={}, synthetic=new WeakSet();
+let type='dm', saved=null, byMeasure={}, synthetic=new WeakSet();
 function clear(){
  saved=null;$('status').textContent='';$('results').replaceChildren();$('plot').replaceChildren();$('save').disabled=true;
 }
-function row(values=[],name='',sim=false){
+function row(values=[],name='',sim=false,included=true){
  if($('body').children.length>=30){$('status').textContent='Máximo 30 filas.';return;}
  const tr=make('tr'), cols=['Nombre',...methods[type].fields];
  cols.forEach((field,i)=>{
   const td=make('td'), el=make('input');el.value=i===0?name:(values[i-1]??'');el.setAttribute('aria-label',field); if(i===0)el.maxLength=45;else el.inputMode='decimal';td.append(el);tr.append(td);
  });
+ const incl=make('td'), box=make('input');box.type='checkbox';box.checked=included;box.setAttribute('aria-label','Incluir estudio '+($('body').children.length+1));box.onchange=clear;incl.append(box);tr.append(incl);
  const td=make('td'), b=make('button','Quitar');b.type='button';b.className='remove';b.setAttribute('aria-label','Quitar fila');b.onclick=()=>{tr.remove();clear();};td.append(b);tr.append(td);if(sim)synthetic.add(tr);$('body').append(tr);
 }
-const entries=()=>Array.from($('body').rows,tr=>({vals:Array.from(tr.querySelectorAll('input'),x=>x.value),sim:synthetic.has(tr)}));
+const entries=()=>Array.from($('body').rows,tr=>({vals:Array.from(tr.querySelectorAll('input')).filter(x=>x.type!=='checkbox').map(x=>x.value),included:Array.from(tr.querySelectorAll('input')).find(x=>x.type==='checkbox')?.checked!==false,sim:synthetic.has(tr)}));
 function setup(){
- const tr=make('tr');for(const field of ['Estudio',...methods[type].fields,'Acción']){const th=make('th',field);th.scope='col';tr.append(th);} $('head').replaceChildren(tr);$('body').replaceChildren();
- if(byMeasure[type])byMeasure[type].forEach(x=>row(x.vals.slice(1),x.vals[0],x.sim));else{row();row();}
- $('explain').textContent=methods[type].description;clear();
+ const tr=make('tr');for(const field of ['Estudio',...methods[type].fields,'Incluir','Acción']){const th=make('th',field);th.scope='col';tr.append(th);} $('head').replaceChildren(tr);$('body').replaceChildren();
+ if(byMeasure[type])byMeasure[type].forEach(x=>row(x.vals.slice(1),x.vals[0],x.sim,x.included));else{row();row();}
+ $('explain').textContent=methods[type].description;$('worked').innerHTML=worked[type];clear();
 }
 const fmt=x=>{if(x!==0&&(Math.abs(x)<.005||Math.abs(x)>99999))return x.toExponential(2);return x.toFixed(2);};
 function graph(rows,f){
@@ -130,6 +152,7 @@ function run(){
  clear();
  try{
   const rows=[];for(const [i,row] of entries().entries()){
+   if(!row.included)continue;
    const [label,...raw]=row.vals; if(!label.trim()&&raw.every(x=>!x.trim()))continue;
    try{rows.push({...effect(type,raw),name:label.trim()||('Estudio '+(i+1)),sim:row.sim});}
    catch(e){throw Error('Fila '+(i+1)+': '+e.message);}
@@ -140,7 +163,25 @@ function run(){
   const random=$('model').value==='random', f=fit(rows,random), tr=type==='r'?Math.tanh:type==='or'?Math.exp:x=>x;
   $('results').append(make('h2','Resultados '+(sim?'· solo datos sintéticos':'')));
   const note=make('p',rows.length+' estudios · '+methods[type].label+' '+fmt(tr(f.est))+' · IC 95% ['+fmt(tr(f.est-1.96*f.se))+', '+fmt(tr(f.est+1.96*f.se))+'] · I² '+f.I2.toFixed(1)+'% · Q '+fmt(f.Q)+' (gl '+f.df+') · '+(random?'τ² DL '+fmt(f.tau):'τ² fijada en 0 para efecto común'));note.className='note';$('results').append(note);
-  saved=graph(rows,f);$('plot').append(saved);$('save').disabled=false;
+  const low=tr(f.est-1.96*f.se),high=tr(f.est+1.96*f.se),nullPoint=type==='or'?1:0;
+  const est=tr(f.est), crosses=low<=nullPoint&&high>=nullPoint;
+  const side=est>nullPoint?1:est<nullPoint?-1:0;
+  const directions={
+   dm:side===0?'Las medias estimadas coinciden.':'La media estimada de la intervención es '+fmt(Math.abs(est))+' unidades '+(side>0?'mayor':'menor')+' que la del control.',
+   g:side===0?'La diferencia estandarizada estimada es cero.':'La intervención queda '+fmt(Math.abs(est))+' desviaciones estándar '+(side>0?'por encima':'por debajo')+' del control. Eso no equivale a puntos del test.',
+   r:side===0?'No se estima asociación lineal.':'La asociación lineal estimada es '+(side>0?'positiva (ambas variables tienden a subir juntas)':'negativa (cuando una sube, la otra tiende a bajar)')+'. No implica causalidad.',
+   or:side===0?'Las odds estimadas son iguales.':'Las odds estimadas del evento son '+(side>0?'mayores':'menores')+' en la intervención: OR '+fmt(est)+'. No significa el mismo cambio en probabilidad.'
+  };
+  $('results').append(make('h3','¿Qué dicen tus números?'),make('p',directions[type]+' '+(crosses?'El IC 95% incluye el valor nulo ('+nullPoint+'): los datos no permiten descartar un resultado nulo.':'El IC 95% queda de un solo lado de la línea nula ('+nullPoint+'). Eso no demuestra importancia práctica ni descarta sesgos.')));
+  const lead=make('h3','Borrador de lectura');$('results').append(lead);
+  const text=make('textarea');text.readOnly=true;text.rows=5;text.style.width='100%';text.setAttribute('aria-label','Borrador de interpretación');
+  text.value=(sim?'Ejemplo sintético. ':'')+'Combiné '+rows.length+' estudios mediante '+(random?'efectos aleatorios (DerSimonian–Laird)':'un modelo de efecto común')+'. '+methods[type].label+' = '+fmt(tr(f.est))+'; IC 95% ['+fmt(low)+', '+fmt(high)+']; I² = '+f.I2.toFixed(1)+'%. El intervalo '+(low<=nullPoint&&high>=nullPoint?'incluye':'no incluye')+' el valor nulo ('+nullPoint+'). Completa aquí: comparabilidad, riesgo de sesgo y principal limitación.';
+  $('results').append(text);
+  const det=make('details');det.append(make('summary','Sensibilidad: quitar un estudio a la vez'));
+  if(rows.length===2)det.append(make('p','Al quitar uno queda un solo estudio; no hay efecto combinado.'));
+  else{const out=make('ol');for(let i=0;i<rows.length;i++){const sub=fit(rows.filter((_,j)=>i!==j),random),lo=tr(sub.est-1.96*sub.se),hi=tr(sub.est+1.96*sub.se);
+  out.append(make('li','Sin '+rows[i].name+': '+fmt(tr(sub.est))+' [IC 95% '+fmt(lo)+', '+fmt(hi)+'] · I² '+sub.I2.toFixed(1)+'%'+(random?' · τ² '+fmt(sub.tau):'')));}det.append(out);}
+  $('results').append(det);saved=graph(rows,f);$('plot').append(saved);$('save').disabled=false;
  }catch(e){$('status').textContent=e.message;}
 }
 $('measure').onchange=()=>{byMeasure[type]=entries();type=$('measure').value;setup();};
@@ -154,5 +195,6 @@ $('save').onclick=()=>{
  const a=make('a');a.href=url;a.download='forest-laboratorio-'+type+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 setup();
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('integrado')==='1') {const top=document.querySelector('main > nav');if(top)top.hidden=true;}
 }
 </script></html>
