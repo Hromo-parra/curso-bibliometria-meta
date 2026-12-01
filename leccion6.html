@@ -123,6 +123,38 @@
 
   <p class="body">La pregunta que siempre precede al meta-análisis es <b>PICO</b>: ¿quién es la <b>P</b>oblación? ¿cuál es la <b>I</b>ntervención o exposición? ¿con qué se <b>C</b>ompara? ¿cuál es el <b>O</b>utcome (resultado)? Solo si todos los estudios responden la misma pregunta PICO se pueden combinar.</p>
 
+  <!-- BUSCA PRIMERO -->
+  <h2 class="sec">Paso 0 — Busca si ya existe un meta-análisis</h2>
+  <p class="body">Antes de leer gráficas o pensar en extracción de datos, el primer paso es verificar si alguien ya hizo el meta-análisis para tu pregunta PICO. Dos fuentes confiables:</p>
+
+  <div class="two">
+    <div class="mini teal">
+      <h3>PubMed</h3>
+      <p>Escribe en el buscador:<br><code style="background:var(--soft);padding:2px 6px;border-radius:4px;font-size:12px;">[tu tema] AND meta-analysis[pt]</code><br>El filtro <b>[pt]</b> limita a artículos de tipo "meta-analysis".</p>
+    </div>
+    <div class="mini indigo">
+      <h3>Cochrane Library</h3>
+      <p>cochranelibrary.com<br>Búsqueda en texto libre. Los Cochrane Reviews son revisiones sistemáticas de alta calidad, muchas incluyen meta-análisis.</p>
+    </div>
+  </div>
+
+  <p class="body" style="margin-top:14px;"><b>¿Qué hago según lo que encuentre?</b></p>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:8px 0 16px;">
+    <div style="display:grid;grid-template-columns:auto 1fr;border-bottom:1px solid var(--border);">
+      <div style="background:var(--teal);color:#fff;padding:10px 14px;font-weight:800;font-size:13px;display:flex;align-items:center;white-space:nowrap;">Encontré<br>meta-análisis</div>
+      <div style="padding:10px 14px;font-size:14px;"><b>Léelo críticamente.</b> El resto de esta lección te enseña exactamente eso: qué significa el forest plot, el I², el funnel plot. Eso es lo que haremos hoy.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:auto 1fr;border-bottom:1px solid var(--border);">
+      <div style="background:var(--amber);color:#fff;padding:10px 14px;font-weight:800;font-size:13px;display:flex;align-items:center;white-space:nowrap;">Solo revisiones<br>narrativas</div>
+      <div style="padding:10px 14px;font-size:14px;"><b>Léelas e identifica el hueco.</b> Si los estudios no son suficientemente comparables, o faltan, eso es un vacío de evidencia que tu trabajo puede documentar.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:auto 1fr;">
+      <div style="background:var(--coral);color:#fff;padding:10px 14px;font-weight:800;font-size:13px;display:flex;align-items:center;white-space:nowrap;">No encontré<br>nada</div>
+      <div style="padding:10px 14px;font-size:14px;"><b>Eso no invalida tu PICO — lo convierte en una oportunidad.</b> Declarar que no existe evidencia sintética para tu pregunta es un hallazgo bibliométrico valioso y publicable.</div>
+    </div>
+  </div>
+  <div class="mini amber"><p><b>Nota:</b> PICO no es exclusivo del meta-análisis. Puedes usarlo para estructurar cualquier búsqueda sistemática: una revisión narrativa, un estudio de alcance (scoping review) o tu marco teórico de tesis.</p></div>
+
   <!-- FOREST PLOT -->
   <h2 class="sec">El forest plot — cómo leerlo</h2>
   <div style="background:var(--soft);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:11px 16px;margin:0 0 14px;font-size:14px;">
@@ -131,6 +163,7 @@
   <p class="body">Cada línea horizontal es un estudio. El <b>cuadrado</b> es su resultado y el <b>tamaño del cuadrado</b> indica cuántos participantes tuvo. La <b>línea horizontal</b> es el intervalo de incertidumbre. El <b>diamante</b> al final combina todos.</p>
   <p class="body">La línea vertical en el centro es el "sin efecto" (efecto = 0). Si el intervalo de un estudio <b>no toca esa línea</b>, el resultado es estadísticamente significativo para ese estudio.</p>
 
+  <div class="mini coral" style="margin-bottom:12px;"><p><b>¿De dónde salieron los Estudios A, B, C, D y E?</b> Son datos <b>ficticios creados para esta demo</b>. No los busques en Scopus — no existen. En un meta-análisis real, cada fila viene de un artículo publicado del que el investigador extrajo manualmente: el número de participantes (N), el tamaño del efecto (d) y el error estándar (SE). Ese proceso de extracción puede tomar semanas por artículo.</p></div>
   <p class="body"><b>Mueve los deslizadores</b> para acercar o separar los estudios, y cambia entre <b>fijos</b> y <b>aleatorios</b>. Observa la heterogeneidad y cómo cambia el diamante.</p>
   <div class="tool">
     <div class="seg" id="seg"><button data-m="fixed" class="on">Efectos fijos</button><button data-m="random">Efectos aleatorios</button></div>
@@ -186,6 +219,24 @@
     </figure>
   </div>
   <div class="mini amber" style="margin-top:4px;"><p><b>Ojo:</b> un funnel asimétrico <b>no prueba</b> que falten estudios ni que haya fraude — solo lo hace <b>sospechar</b>. Es una señal para investigar.</p></div>
+
+  <!-- SI NO ENCUENTRAS META-ANÁLISIS -->
+  <h2 class="sec">¿Qué hago si no existe un meta-análisis para mi PICO?</h2>
+  <p class="body">Es la pregunta más frecuente — y la respuesta sorprende a muchos:</p>
+  <div style="background:var(--soft);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 14px;font-size:14.5px;">
+    <b>No haber meta-análisis no invalida tu pregunta. Es un hallazgo.</b><br>
+    Significa que nadie ha sintetizado todavía la evidencia sobre ese tema. Declararlo con rigor — mostrando qué buscaste, en qué bases, con qué filtros, y cuántos estudios encontraste pero sin síntesis estadística — es una contribución académica real.
+  </div>
+  <div class="two">
+    <div class="mini teal">
+      <h3>Lo que sí puedes producir</h3>
+      <p>Una <b>revisión bibliométrica estructurada</b>: búsqueda documentada + Bradford + mapa temático + pregunta PICO + declaración de vacío de evidencia. Es publicable como artículo de revisión.</p>
+    </div>
+    <div class="mini amber">
+      <h3>Lo que necesitarías para un meta-análisis</h3>
+      <p>Al menos 3–5 estudios comparables (mismo PICO, mismo diseño, mismo tipo de dato). Si no existen, tu aportación es <b>documentar ese vacío</b> y señalar la oportunidad.</p>
+    </div>
+  </div>
 
   <!-- IA CRÍTICA -->
   <h2 class="sec">IA en la investigación — usarla bien</h2>
@@ -282,6 +333,18 @@
     <div class="it"><span class="dot" style="background:var(--indigo);"></span><div><b>Corpus</b> — el conjunto de artículos con reglas claras. No es "todo lo que salió en la búsqueda"; es el subconjunto que entra según tus criterios.</div></div>
     <div class="it"><span class="dot" style="background:var(--indigo);"></span><div><b>Expediente reproducible</b> — carpeta con todo lo que otra persona necesita para repetir tu análisis: README, protocolo, fuentes originales, tablas, bitácora y declaración de IA.</div></div>
   </div>
+
+  <!-- LO QUE YA PUEDES PUBLICAR -->
+  <h2 class="sec">Lo que ya puedes publicar con este curso</h2>
+  <p class="body">Aunque no hagas un meta-análisis, el trabajo que aprendiste en este curso es suficiente para una publicación académica. Esto se llama <b>revisión bibliométrica estructurada</b>:</p>
+  <div class="check-list">
+    <div class="it"><span class="dot" style="background:var(--teal);"></span><div><b>Estrategia de búsqueda documentada</b> — base, fecha, términos, filtros y N de resultados. Reproducible.</div></div>
+    <div class="it"><span class="dot" style="background:var(--teal);"></span><div><b>Análisis Bradford</b> — revistas core de tu campo. Dónde se publica la investigación de tu tema.</div></div>
+    <div class="it"><span class="dot" style="background:var(--teal);"></span><div><b>Mapa temático</b> — clústeres Motor, Niche, Basic, Emerging. Dónde está el conocimiento establecido y dónde las brechas.</div></div>
+    <div class="it"><span class="dot" style="background:var(--teal);"></span><div><b>Pregunta PICO derivada del mapa</b> — formulada a partir del hueco temático que identificaste.</div></div>
+    <div class="it"><span class="dot" style="background:var(--indigo);"></span><div><b>Declaración de vacío de evidencia</b> — no existe meta-análisis para esta PICO → es una brecha documentada con metodología sistemática.</div></div>
+  </div>
+  <div class="mini indigo"><p>Revistas de psicología, neurociencias y áreas clínicas publican regularmente este tipo de artículos de revisión. El expediente reproducible que armaste en este curso es exactamente la carpeta de datos suplementarios que esas revistas piden.</p></div>
 
   <div style="background:var(--soft);border:2px solid var(--indigo);border-radius:14px;padding:18px 20px;margin:0 0 24px;">
     <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--indigo);margin-bottom:8px;">Cierre del curso — 5 minutos</div>
