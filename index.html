@@ -66,38 +66,166 @@
   .rules li{font-size:13.5px; margin:8px 0; color:var(--ink);} .rules b{color:var(--ink);}
   .rules .neq{color:var(--amber); font-weight:800;}
   .foot{font-size:12px; color:var(--mute); text-align:center; margin-top:24px;}
+
+  .wrap{max-width:1060px}
+  .hero{padding:clamp(24px,5vw,48px) clamp(16px,4vw,40px)}
+  .hero h1{font-size:clamp(28px,5vw,44px);max-width:22ch}
+  .quicknav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 12px;
+    margin-top:12px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+  .quicknav a{font-size:14px;font-weight:750;padding:4px 2px;text-decoration:underline;text-underline-offset:4px}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+  a,button,input{touch-action:manipulation}
+  [hidden]{display:none!important}
+  [id]{scroll-margin-top:6.5rem}
+  .skip{position:absolute;top:0;left:10px;background:var(--card);padding:10px;z-index:4}
+  .skip:not(:focus){transform:translateY(-120%)}
+  .now,.sectionhead,.filters,.links,.bottomline{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .now{justify-content:space-between}
+  .now .datecopy{flex:1 1 16rem}
+  .intro,.privacy,.smallnote{color:var(--mute);font-size:.88rem;margin:6px 0 10px}
+  .sectionhead{justify-content:space-between;margin-top:26px}
+  .sectionhead h2.sec{margin:0}
+  .progressarea{font-size:.87rem;display:grid;gap:4px}
+  progress{width:min(100%,10rem);height:.65rem;accent-color:var(--teal)}
+  .filters{margin:12px 0}
+  .filter,.pill{font:inherit;font-size:.83rem;font-weight:700;line-height:1.25;border:1px solid var(--border);
+    color:var(--ink);background:var(--card);padding:8px 10px;border-radius:14px}
+  .filter{cursor:pointer}
+  .filter[aria-pressed="true"]{background:var(--night);color:#fff;border-color:var(--night)}
+  .pill:hover,.filter:hover{border-color:var(--indigo)}
+  .ses{padding:clamp(10px,2vw,18px)}
+  .ses .num{width:34px;height:34px}
+  .ses .rama{color:var(--ink)}
+  .ses .desc{font-size:.94rem}
+  .steps{margin:12px 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .steps li{padding:10px;background:var(--bg);border-radius:8px;font-size:.84rem}
+  .steps strong{display:block;margin-bottom:4px}
+  .links{margin-bottom:8px}
+  .complete{display:flex;align-items:center;gap:5px;font-size:.86rem;padding:6px 0;cursor:pointer}
+  .complete input{width:1.05rem;height:1.05rem;accent-color:var(--teal)}
+  .tools{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+  .tool .tooltag{text-transform:uppercase;font-size:.69rem;letter-spacing:.04em;color:var(--mute);font-weight:800}
+  .tool h3{margin:5px 0}
+  .tool p{font-size:.86rem}
+  .guide{padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+  @media(max-width:660px){.steps{grid-template-columns:1fr}.quicknav{position:static}[id]{scroll-margin-top:1rem}}
+  @media(max-width:360px){.ses{gap:7px}.ses .num{width:28px;height:28px}.quicknav{column-gap:12px}}
 </style>
 </head>
 <body>
+<a href="#sesiones" class="skip">Saltar a las sesiones</a>
 <div class="wrap">
-  <div class="hero">
-    <div class="kick">Doctorado en Investigación Psicológica · IBERO · ITESO</div>
-    <h1>Bibliometría y Meta-análisis</h1>
-    <p>El aula del curso: todo en un solo lugar. Haz la lección de cada semana en casa y la discutimos en la sesión en vivo. Elige tu rama y constrúyela, semana a semana.</p>
-    <div class="chips">
-      <span class="amber">100% EN LÍNEA · ZOOM</span>
-      <span>6 miércoles · 9:00–11:00</span>
-      <span>Dr. Héctor Romo-Parra</span>
+<header class="hero">
+  <div class="kick">Doctorado en Investigación Psicológica · IBERO · ITESO</div>
+  <h1>Bibliometría y Meta-análisis</h1>
+  <p>De una pregunta a un resultado que puedas explicar y verificar. Cada sesión te dice con qué empezar, qué harás en la práctica y cómo sabrás si quedó bien.</p>
+  <div class="chips"><span class="amber">100% EN LÍNEA · ZOOM</span><span>6 miércoles · 9:00–11:00 · hora del Centro de México</span><span>Dr. Héctor Romo-Parra</span></div>
+</header>
+<nav class="quicknav" aria-label="Navegación rápida"><a href="#sesiones">Sesiones</a><a href="#herramientas">Herramientas</a><a href="#recursos">Recursos</a><a href="#reglas">Reglas de oro</a></nav>
+<main>
+  <aside class="now" aria-label="Calendario del curso">
+    <div class="datecopy"><div class="big" id="nowBig">Calendario del curso</div><div class="small" id="nowSmall">21 de octubre al 2 de diciembre de 2026 · hora del Centro de México.</div></div>
+    <a id="nowLink" class="lessonbtn" href="#sesiones">Ver las sesiones</a>
+  </aside>
+  <section aria-labelledby="sesiones">
+    <div class="sectionhead"><h2 class="sec" id="sesiones">Las seis sesiones</h2>
+      <div class="progressarea" id="tracker" hidden><span id="progressLabel" aria-live="polite">✓ Progreso personal · 0/6</span><progress id="progressValue" max="6" value="0" aria-label="Lecciones completadas"></progress></div>
     </div>
-  </div>
-
-  <div class="now" id="now">
-    <div><div class="big" id="nowBig">—</div><div class="small" id="nowSmall"></div></div>
-  </div>
-
-  <h2 class="sec">Las seis sesiones · haz la lección antes de cada clase</h2>
-  <div id="sessions"></div>
-
-  <h2 class="sec">Herramientas interactivas</h2>
-  <div class="tools">
-    <a class="tool" href="practica-metaanalisis.html"><div class="emoji" aria-hidden="true">🧪</div><h3>Del estudio al forest plot</h3><p>Empieza aquí si nunca has hecho un metaanálisis: extrae datos, calcula y escribe tu interpretación.</p></a>
-    <a class="tool" href="laboratorio-metaanalisis.html"><div class="emoji" aria-hidden="true">📐</div><h3>Laboratorio de tamaños del efecto</h3><p>Ejemplos de medias, correlación y odds ratio; compara modelos y prueba sensibilidad.</p></a>
-    <a class="tool" href="primera_grafica.html"><div class="emoji">📊</div><h3>Construye tu primera gráfica</h3><p>Sesión 1 · cuenta las fichas y mira crecer la barra.</p></a>
-    <a class="tool" href="juego_de_corpus.html"><div class="emoji">🗂️</div><h3>Juego de corpus</h3><p>Sesión 2 · decide qué fichas entran: incluir / excluir / incierto.</p></a>
-    <a class="tool" href="balanza.html"><div class="emoji">⚖️</div><h3>La balanza del meta-análisis</h3><p>Sesiones 4–5 · combina estudios y lee el forest plot.</p></a>
-  </div>
-
-  <h2 class="sec">Recursos del curso</h2>
+    <p class="intro"><strong>Empieza con las sesiones 1 y 2 y vuelve a la 6 para cerrar.</strong> Son el tronco común. Si quieres mapear una literatura, sigue la ruta de Bibliometría (3). Si quieres combinar resultados, sigue Meta-análisis (4–5). Puedes recorrer ambas.</p>
+    <div class="filters" id="routeFilters" role="group" aria-label="Ver sesiones por ruta" hidden>
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">Todas</button>
+      <button type="button" class="filter" data-filter="biblio" aria-pressed="false">Ruta Bibliometría</button>
+      <button type="button" class="filter" data-filter="meta" aria-pressed="false">Ruta Meta-análisis</button>
+    </div>
+    <p class="smallnote" id="routeInfo" aria-live="polite" hidden>Ves las seis sesiones.</p>
+    <p class="privacy" id="progressNote" hidden>Marca una lección cuando termines la verificación, no solo al abrirla. Se guarda en este navegador, sin cuenta ni sincronización.</p>
+<noscript><div class="guide"><strong>Las seis lecciones siguen disponibles sin JavaScript.</strong> No se guardará el progreso ni funcionarán los controles interactivos.</div><ol><li><a href="leccion1.html">Abrir lección 1</a></li><li><a href="leccion2.html">Abrir lección 2</a></li><li><a href="leccion3.html">Abrir lección 3</a></li><li><a href="leccion4.html">Abrir lección 4</a></li><li><a href="leccion5.html">Abrir lección 5</a></li><li><a href="leccion6.html">Abrir lección 6</a></li></ol></noscript>
+<div id="sessions">
+    <article class="ses" id="sesion-1" data-date="2026-10-21" data-route="comun" aria-labelledby="titulo-1">
+      <div class="num" aria-hidden="true">1</div><div class="body">
+        <div class="top"><time class="date" datetime="2026-10-21">21 oct</time><span class="rama comun">Común</span><span class="status" hidden></span></div>
+        <h3 id="titulo-1"><span class="session-prefix">Sesión 1 · </span>Panorama: el mapa y la balanza</h3><p class="desc">Elige si tu pregunta necesita mapear publicaciones o combinar sus resultados.</p>
+        <ol class="steps" aria-label="Cómo trabajar esta sesión">
+          <li><strong>Antes de clase · 20–30 min</strong>Lee la lección. ¿Quiero saber qué se ha publicado o cuánto cambia un resultado?</li>
+          <li><strong>Durante la clase · en equipo</strong>Construye una gráfica con fichas y escribe una pregunta para cada ruta.</li>
+          <li><strong>Después · verifica tu trabajo</strong>Puedo decir qué cuenta mi gráfica, qué no demuestra y cuál ruta responde mi pregunta.</li>
+        </ol>
+        <div class="links"><a class="lessonbtn" href="leccion1.html">Abrir lección 1</a><a class="pill" href="primera_grafica.html">Primera gráfica</a></div>
+        <label class="complete" hidden><input type="checkbox" data-complete="1"> Lección completada</label>
+      </div>
+    </article>
+    <article class="ses" id="sesion-2" data-date="2026-10-28" data-route="comun" aria-labelledby="titulo-2">
+      <div class="num" aria-hidden="true">2</div><div class="body">
+        <div class="top"><time class="date" datetime="2026-10-28">28 oct</time><span class="rama comun">Común</span><span class="status" hidden></span></div>
+        <h3 id="titulo-2"><span class="session-prefix">Sesión 2 · </span>Del resultado al corpus</h3><p class="desc">Arma tu conjunto de publicaciones con criterios que otra persona pueda repetir.</p>
+        <ol class="steps" aria-label="Cómo trabajar esta sesión">
+          <li><strong>Antes de clase · 20–30 min</strong>Lee la lección. ¿Qué dato te haría marcar un artículo como incierto?</li>
+          <li><strong>Durante la clase · en equipo</strong>Juega a incluir, excluir o dejar pendiente cada ficha; anota el motivo antes de limpiar.</li>
+          <li><strong>Después · verifica tu trabajo</strong>Guardé consulta, fecha y criterios. Los registros dudosos siguen marcados como inciertos.</li>
+        </ol>
+        <div class="links"><a class="lessonbtn" href="leccion2.html">Abrir lección 2</a><a class="pill" href="juego_de_corpus.html">Juego de corpus</a><a class="pill" href="ruta_biblioshiny.html">PubMed → Biblioshiny</a></div>
+        <label class="complete" hidden><input type="checkbox" data-complete="2"> Lección completada</label>
+      </div>
+    </article>
+    <article class="ses" id="sesion-3" data-date="2026-11-04" data-route="biblio" aria-labelledby="titulo-3">
+      <div class="num" aria-hidden="true">3</div><div class="body">
+        <div class="top"><time class="date" datetime="2026-11-04">4 nov</time><span class="rama biblio">Bibliometría</span><span class="status" hidden></span></div>
+        <h3 id="titulo-3"><span class="session-prefix">Sesión 3 · </span>Descriptivos y redes</h3><p class="desc">Explora qué temas aparecen juntos sin convertir frecuencia en importancia clínica.</p>
+        <ol class="steps" aria-label="Cómo trabajar esta sesión">
+          <li><strong>Antes de clase · 20–30 min</strong>Lee la lección. ¿Qué falta saber antes de comparar dos redes de términos?</li>
+          <li><strong>Durante la clase · en equipo</strong>Abre el explorador y cambia un parámetro por vez. Registra qué enlaces aparecen o se pierden.</li>
+          <li><strong>Después · verifica tu trabajo</strong>Puedo reconstruir la búsqueda, la unidad de conteo y el criterio con que se construyó la red.</li>
+        </ol>
+        <div class="links"><a class="lessonbtn" href="leccion3.html">Abrir lección 3</a><a class="pill" href="explorador_redes.html">Explorador de redes</a><a class="pill" href="ruta_biblioshiny.html">Ruta Biblioshiny</a></div>
+        <label class="complete" hidden><input type="checkbox" data-complete="3"> Lección completada</label>
+      </div>
+    </article>
+    <article class="ses" id="sesion-4" data-date="2026-11-11" data-route="meta" aria-labelledby="titulo-4">
+      <div class="num" aria-hidden="true">4</div><div class="body">
+        <div class="top"><time class="date" datetime="2026-11-11">11 nov</time><span class="rama meta">Meta-análisis</span><span class="status" hidden></span></div>
+        <h3 id="titulo-4"><span class="session-prefix">Sesión 4 · </span>Tamaños de efecto y forest plot</h3><p class="desc">Pasa de los números de un artículo a una estimación y su intervalo.</p>
+        <ol class="steps" aria-label="Cómo trabajar esta sesión">
+          <li><strong>Antes de clase · 20–30 min</strong>Lee la lección. ¿Un efecto en minutos y uno en puntos de ansiedad se pueden sumar tal cual?</li>
+          <li><strong>Durante la clase · en equipo</strong>Extrae n, media y desviación estándar de cada grupo; calcula y dibuja el efecto en la práctica guiada.</li>
+          <li><strong>Después · verifica tu trabajo</strong>Puedo señalar la fuente de cada número y explicar la dirección del efecto y qué dice el intervalo.</li>
+        </ol>
+        <div class="links"><a class="lessonbtn" href="leccion4.html">Abrir lección 4</a><a class="pill" href="practica-metaanalisis.html">Del estudio al forest plot</a><a class="pill" href="balanza.html">La balanza</a></div>
+        <label class="complete" hidden><input type="checkbox" data-complete="4"> Lección completada</label>
+      </div>
+    </article>
+    <article class="ses" id="sesion-5" data-date="2026-11-18" data-route="meta" aria-labelledby="titulo-5">
+      <div class="num" aria-hidden="true">5</div><div class="body">
+        <div class="top"><time class="date" datetime="2026-11-18">18 nov</time><span class="rama meta">Meta-análisis</span><span class="status" hidden></span></div>
+        <h3 id="titulo-5"><span class="session-prefix">Sesión 5 · </span>Combinar estudios, heterogeneidad y sesgo</h3><p class="desc">Antes de promediar, decide si los estudios contestan una pregunta comparable.</p>
+        <ol class="steps" aria-label="Cómo trabajar esta sesión">
+          <li><strong>Antes de clase · 20–30 min</strong>Lee la lección. Si tres estudios apuntan al mismo lado, ¿pueden diferir mucho en cuánto?</li>
+          <li><strong>Durante la clase · en equipo</strong>Usa un conjunto de práctica del laboratorio. Compara modelos y recalcula sin un estudio a la vez.</li>
+          <li><strong>Después · verifica tu trabajo</strong>Justifiqué por qué combinar y qué cambió al retirar un estudio. No elegí el modelo por un corte de I².</li>
+        </ol>
+        <div class="links"><a class="lessonbtn" href="leccion5.html">Abrir lección 5</a><a class="pill" href="balanza.html">La balanza</a><a class="pill" href="laboratorio-metaanalisis.html">Laboratorio de efectos</a></div>
+        <label class="complete" hidden><input type="checkbox" data-complete="5"> Lección completada</label>
+      </div>
+    </article>
+    <article class="ses" id="sesion-6" data-date="2026-12-02" data-route="comun" aria-labelledby="titulo-6">
+      <div class="num" aria-hidden="true">6</div><div class="body">
+        <div class="top"><time class="date" datetime="2026-12-02">2 dic</time><span class="rama comun">Común</span><span class="status" hidden></span></div>
+        <h3 id="titulo-6"><span class="session-prefix">Sesión 6 · </span>Reproducibilidad e informe</h3><p class="desc">Cierra tu expediente: de los artículos originales a un resultado que otra persona pueda revisar.</p>
+        <ol class="steps" aria-label="Cómo trabajar esta sesión">
+          <li><strong>Antes de clase · 20–30 min</strong>Repasa tu pregunta y la ruta desde cero. ¿Qué entregarías si no hay estudios comparables para combinar?</li>
+          <li><strong>Durante la clase · en equipo</strong>Criba y extrae en el taller guiado. Construye el forest plot si puedes combinar; si no, documenta el motivo.</li>
+          <li><strong>Después · verifica tu trabajo</strong>Guardé criterios, datos y salida. Puedo reconstruir el resultado y explicar su límite principal.</li>
+        </ol>
+        <div class="links"><a class="lessonbtn" href="leccion6.html">Abrir lección 6</a><a class="pill" href="leccion6.html#desde-cero">Ruta desde cero</a><a class="pill" href="leccion6.html#taller-cribado">Taller guiado</a><a class="pill" href="plantilla-extraccion-pico.tsv">Plantilla de extracción</a></div>
+        <label class="complete" hidden><input type="checkbox" data-complete="6"> Lección completada</label>
+      </div>
+    </article></div></section><section aria-labelledby="herramientas"><h2 class="sec" id="herramientas">Herramientas interactivas</h2><div class="tools">
+    <a class="tool" href="primera_grafica.html"><span class="tooltag">Sesión 1 · Básico</span><h3>Primera gráfica</h3><p>Cuenta fichas y mira cómo se construye una barra.</p></a>
+    <a class="tool" href="juego_de_corpus.html"><span class="tooltag">Sesión 2 · Básico</span><h3>Juego de corpus</h3><p>Decide si incluyes, excluyes o dejas pendiente cada ficha.</p></a>
+    <a class="tool" href="explorador_redes.html"><span class="tooltag">Sesión 3 · Guiado</span><h3>Explorador de redes</h3><p>Observa cómo cambian los vínculos y las comunidades.</p></a>
+    <a class="tool" href="practica-metaanalisis.html"><span class="tooltag">Sesión 4 · Básico</span><h3>Del estudio al forest plot</h3><p>Extrae datos, calcula el efecto y escribe una interpretación.</p></a>
+    <a class="tool" href="balanza.html"><span class="tooltag">Sesiones 4–5 · Básico</span><h3>La balanza del meta-análisis</h3><p>Mira cómo se combinan estudios y cómo se lee el diamante.</p></a>
+    <a class="tool" href="laboratorio-metaanalisis.html"><span class="tooltag">Sesión 5 · Intermedio</span><h3>Laboratorio de tamaños del efecto</h3><p>Explora medias, correlaciones y odds ratio; compara modelos y sensibilidad.</p></a>
+    <a class="tool" href="leccion6.html#taller-cribado"><span class="tooltag">Sesión 6 · Integración</span><h3>Taller guiado: de la búsqueda al forest plot</h3><p>Practica la secuencia completa en la propia lección.</p></a></div></section><section aria-labelledby="recursos"><h2 class="sec" id="recursos">Recursos del curso</h2>
   <div class="tools">
     <a class="tool" href="ruta_biblioshiny.html"><div class="emoji">🧭</div><h3>Ruta guiada: PubMed → Biblioshiny</h3><p>Reproduce el laboratorio paso a paso, con puntos de control, y luego repítelo con tu tema.</p></a>
     <a class="tool" href="explorador_redes.html"><div class="emoji">🕸️</div><h3>Explorador de redes</h3><p>Las redes reales del laboratorio: métricas, comunidades y por qué no se comparan sin control.</p></a>
@@ -107,54 +235,100 @@
     <a class="tool" href="anexo_tecnico.html"><div class="emoji">⚙️</div><h3>Anexo técnico (opcional)</h3><p>Las fórmulas y cómo se construyen el forest plot y el funnel.</p></a>
   </div>
 
-  <h2 class="sec">Las reglas de oro del curso</h2>
+  </section><section aria-labelledby="reglas"><h2 class="sec" id="reglas">Las reglas de oro del curso</h2>
   <div class="rules">
     <ul style="margin:0;padding-left:18px;">
       <li><b>La IA propone y automatiza; tú verificas y decides.</b> La ruta sin IA siempre es válida.</li>
       <li>Producir <span class="neq">≠</span> validar · Correlacionar <span class="neq">≠</span> explicar · Automatizar <span class="neq">≠</span> comprender.</li>
-      <li>No se excluye por datos faltantes: se conserva y se marca <b>incierto</b>.</li>
+      <li>Si falta información para decidir la elegibilidad, marca <b>incierto</b>. Si el estudio es elegible pero no reporta el dato necesario, documenta por qué no entra en el cálculo.</li>
       <li><b>Cero observado ≠ desconocido</b>, y ningún indicador mide calidad por sí solo.</li>
       <li>Un resultado que no se puede reconstruir no se acepta como evidencia.</li>
     </ul>
   </div>
 
-  <p class="foot">Espacio didáctico · los ejemplos usan datos sintéticos, no evidencia real. Sin instalar nada, sin cuentas de pago.</p>
+  </section></main>
+<footer class="foot">Aula invertida · ejemplos didácticos con datos sintéticos, no evidencia real. Puedes recorrer el curso sin instalar software ni usar cuentas de pago. Los recursos de software externo son opcionales.</footer>
 </div>
-
 <script>
 (function(){
   "use strict";
-  var ses=[
-    {n:1,d:"2026-10-21",lbl:"21 oct",rama:["Común","comun"],title:"Panorama: el mapa y la balanza",desc:"Qué es bibliometría y meta-análisis; elige tu rama y tu pregunta.",lesson:"leccion1.html"},
-    {n:2,d:"2026-10-28",lbl:"28 oct",rama:["Común","comun"],title:"Del resultado al corpus",desc:"Decide qué publicaciones entran y limpia sus metadatos.",lesson:"leccion2.html"},
-    {n:3,d:"2026-11-04",lbl:"4 nov",rama:["Bibliometría","biblio"],title:"Descriptivos y redes",desc:"Tablas, gráficas y un mapa de temas (con la red interactiva).",lesson:"leccion3.html"},
-    {n:4,d:"2026-11-11",lbl:"11 nov",rama:["Meta-análisis","meta"],title:"Tamaños de efecto · forest plot",desc:"De los estudios a los números; leer la balanza.",lesson:"leccion4.html"},
-    {n:5,d:"2026-11-18",lbl:"18 nov",rama:["Meta-análisis","meta"],title:"Combinar · heterogeneidad · sesgo",desc:"Juntar estudios y leer sus límites.",lesson:"leccion5.html"},
-    {n:6,d:"2026-12-02",lbl:"2 dic",rama:["Común","comun"],title:"Reproducibilidad e informe",desc:"Cerrar tu expediente y presentarlo.",lesson:"leccion6.html"}
-  ];
-  function dayStart(d){var x=new Date(d);x.setHours(0,0,0,0);return x;}
-  var today=dayStart(new Date()),nextIdx=-1;
-  for(var i=0;i<ses.length;i++){if(dayStart(ses[i].d)>=today){nextIdx=i;break;}}
-  var box=document.getElementById("sessions");
-  ses.forEach(function(s,i){
-    var sd=dayStart(s.d),status,stClass,active=false;
-    if(sd.getTime()===today.getTime()){status="HOY";stClass="st-prox";active=true;}
-    else if(sd<today){status="vista";stClass="st-vista";}
-    else if(i===nextIdx){status="próxima";stClass="st-prox";active=true;}
-    else{status="por venir";stClass="st-futuro";}
-    var div=document.createElement("div");div.className="ses"+(active?" active":"");
-    div.innerHTML='<div class="num">'+s.n+'</div><div class="body">'+
-      '<div class="top"><span class="date">'+s.lbl+'</span><span class="rama '+s.rama[1]+'">'+s.rama[0]+'</span>'+
-      '<span class="status '+stClass+'">'+status+'</span></div>'+
-      '<h3>'+s.title+'</h3><p class="desc">'+s.desc+'</p>'+
-      '<a class="lessonbtn" href="'+s.lesson+'">📖  Abrir lección</a></div>';
-    box.appendChild(div);
+  const courseZone = "America/Mexico_City";
+  const app = document.getElementById("sessions");
+  const cards = [...app.querySelectorAll("[data-date]")];
+  // Construye medianoche local a partir de año, mes y día: no interpreta la cadena como UTC.
+  function dayStart(d){
+    const [y,m,day]=d.split("-").map(Number);
+    return new Date(y,m-1,day);
+  }
+  // Fija el día de referencia en México aunque se abra el aula desde otro país.
+  function courseDate(now){
+    const parts=new Intl.DateTimeFormat("en-CA",{timeZone:courseZone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+    const get=type=>parts.find(p=>p.type===type).value;
+    return [get("year"),get("month"),get("day")].join("-");
+  }
+  const today=dayStart(courseDate(new Date()));
+  const next=cards.find(card=>dayStart(card.dataset.date)>=today);
+  for(const card of cards){
+    const date=dayStart(card.dataset.date);
+    const tag=card.querySelector(".status");
+    const status=+date===+today ? ["HOY","st-prox"] : date<today ? ["Fecha pasada","st-vista"] : card===next ? ["Próxima","st-prox"] : ["Por venir","st-futuro"];
+    tag.textContent=status[0]; tag.classList.add(status[1]); tag.hidden=false;
+    if(card===next) card.classList.add("active");
+  }
+  const title=document.getElementById("nowBig"), summary=document.getElementById("nowSmall"), cta=document.getElementById("nowLink");
+  if(!next){
+    title.textContent="El curso ha concluido";
+    summary.textContent="Usa el aula como repositorio de repaso: las seis lecciones y sus prácticas siguen disponibles.";
+    cta.textContent="Repasar desde la sesión 1"; cta.href="leccion1.html";
+  }else{
+    const isToday=+dayStart(next.dataset.date)===+today;
+    const n=next.id.split("-")[1];
+    title.textContent=(isToday?"Hoy: ":"Próxima: ")+next.querySelector("h3").textContent;
+    summary.textContent=next.querySelector("time").textContent+" · 9:00–11:00 · hora del Centro de México. "+(isToday?"Consulta la lección y la práctica.":"Haz la lectura antes de clase.");
+    cta.textContent="Abrir lección "+n; cta.href=next.querySelector(".lessonbtn").getAttribute("href");
+  }
+  const filters=document.getElementById("routeFilters"),info=document.getElementById("routeInfo");
+  filters.hidden=false;info.hidden=false;
+  filters.addEventListener("click",e=>{
+    const btn=e.target.closest("button[data-filter]");
+    if(!btn)return;
+    const route=btn.dataset.filter;
+    for(const b of filters.querySelectorAll("button")) b.setAttribute("aria-pressed",String(b===btn));
+    for(const c of cards) c.hidden=route!=="all"&&c.dataset.route!==route&&c.dataset.route!=="comun";
+    const visible=cards.filter(c=>!c.hidden).length;
+    info.textContent=route==="all"?"Ves las seis sesiones.":"Ves "+visible+" sesiones, incluidas las tres del tronco común.";
   });
-  var big=document.getElementById("nowBig"),small=document.getElementById("nowSmall");
-  if(nextIdx===-1){big.textContent="El curso ha concluido 🎓";small.textContent="Gracias por participar.";}
-  else{var s=ses[nextIdx],sd=dayStart(s.d);
-    if(sd.getTime()===today.getTime()){big.textContent="Hoy: Sesión "+s.n+" — "+s.title;small.textContent=s.lbl+" · 9:00–11:00";}
-    else{var days=Math.round((sd-today)/86400000);big.textContent="Próxima: Sesión "+s.n+" — "+s.title;small.textContent=s.lbl+" · en "+days+(days===1?" día":" días")+" · haz la lección antes";}}
+  const checks=[...app.querySelectorAll("[data-complete]")], storageKey="ibero-iteso-biblio-meta-2026-progress-v1";
+  const pNote=document.getElementById("progressNote");
+  function unavailable(){pNote.textContent="No se puede guardar el progreso en este navegador. Las marcas de esta visita se perderán al cerrar o recargar.";}
+  let restored=[];
+  try{
+    const stored=JSON.parse(localStorage.getItem(storageKey)||"[]");
+    if(Array.isArray(stored)) restored=stored.map(String);
+  }catch(e){if(!(e instanceof SyntaxError))unavailable();}
+  function count(){
+    const selected=checks.filter(c=>c.checked).map(c=>c.dataset.complete);
+    document.getElementById("progressLabel").textContent="✓ Lecciones completadas · "+selected.length+"/6";
+    document.getElementById("progressValue").value=selected.length;
+    return selected;
+  }
+  for(const box of checks){
+    box.checked=restored.includes(box.dataset.complete);
+    box.parentElement.hidden=false;
+    box.addEventListener("change",()=>{
+      const selected=count();
+      try{localStorage.setItem(storageKey,JSON.stringify(selected));}catch{unavailable();}
+    });
+  }
+  count();document.getElementById("tracker").hidden=false;pNote.hidden=false;
+  // Una copia descargada se puede probar sin tener el resto del repositorio en esa carpeta.
+  if(location.protocol==="file:"){
+    const live="https://hromo-parra.github.io/curso-bibliometria-meta/";
+    document.querySelectorAll("a[href]").forEach(a=>{
+      const href=a.getAttribute("href");
+      if(/^[a-z0-9_-]+\.(html|tsv)(#.*)?$/i.test(href)) a.href=new URL(href,live).href;
+    });
+  }
 })();
 </script>
 </body>
