@@ -100,10 +100,10 @@
   </div>
 
   <div style="background:var(--soft);border-left:4px solid var(--indigo);border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 8px;font-size:14px;">
-    <b>Punto de partida:</b> en la Sesión 5 formulaste una pregunta a partir de tu mapa temático — algo como <em>"¿El [factor] afecta [resultado] en [población]?"</em> Esa es una <b>pregunta PICO</b>. Esta sesión te enseña qué hacer con ella: cómo saber si ya existe un meta-análisis que la respondió y cómo leerlo críticamente.
+    <b>Punto de partida:</b> en la Sesión 5 formulaste una pregunta a partir de tu mapa temático — algo como <em>"¿El [factor] afecta [resultado] en [población]?"</em> Esa es una <b>pregunta PICO</b>. Esta sesión te enseña a buscar si existe una síntesis, leerla y construir tu propio forest plot a partir de estudios originales cuando sea posible.
   </div>
   <div style="background:var(--amberL);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:10px 16px;margin:0 0 24px;font-size:13.5px;">
-    <b>Ruta de aprendizaje:</b> si no sabes qué es un forest plot, <a href="#leer-forest">lee la explicación y mueve la demo</a>. Pasa luego al taller, donde tú obtienes los números, o abre la <a href="#ruta-aplicada">ruta aplicada a tu propia pregunta</a>. El laboratorio es opcional. Si ya tienes tu pregunta, ve a <a href="#desde-cero">hacer un metaanálisis desde estudios primarios</a>. Ninguna demo sustituye una revisión sistemática.
+    <b>Ruta de aprendizaje:</b> si no sabes qué es un forest plot, <a href="#leer-forest">lee la explicación y mueve la demo</a>. Pasa luego al taller, donde tú obtienes los números, o abre la <a href="#desde-cero">ruta desde cero para tu propia pregunta</a>. El laboratorio es opcional. Si ya tienes tu pregunta, ve a <a href="#desde-cero">hacer un metaanálisis desde estudios primarios</a>. Ninguna demo sustituye una revisión sistemática.
   </div>
 
   <div id="practica-metaanalisis" class="mini teal" style="margin:0 0 22px;padding:16px 18px;">
@@ -163,7 +163,7 @@
     </div>
     <div style="display:grid;grid-template-columns:auto 1fr;">
       <div style="background:var(--coral);color:#fff;padding:10px 14px;font-weight:800;font-size:13px;display:flex;align-items:center;white-space:nowrap;">No encontré<br>nada</div>
-      <div style="padding:10px 14px;font-size:14px;"><b>No te detengas aquí.</b> <a href="#desde-cero">Cambia a estudios primarios y sigue la ruta para hacer tu propio metaanálisis</a>. Si no puedes combinar, explica por qué.</div>
+      <div style="padding:10px 14px;font-size:14px;"><b>No te detengas aquí.</b> <a href="#desde-cero">Empieza con un artículo original, paso a paso</a>. Si no puedes combinar, explica por qué.</div>
     </div>
   </div>
   <div class="mini amber"><p><b>Nota:</b> PICO no es exclusivo del meta-análisis. Puedes usarlo para estructurar cualquier búsqueda sistemática: una revisión narrativa, un estudio de alcance (scoping review) o tu marco teórico de tesis.</p></div>
@@ -171,12 +171,12 @@
   <!-- FOREST PLOT -->
   <h2 id="leer-forest" class="sec">El forest plot — cómo leerlo</h2>
   <div style="background:var(--soft);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:11px 16px;margin:0 0 14px;font-size:14px;">
-    <b>¿De dónde sale esto?</b> Un metaanálisis publicado puede incluir esta figura para mostrar los efectos de cada estudio y el resumen. Esta demo sirve para leerla; en la <a href="#practica-metaanalisis">práctica en vivo</a> construirás la tuya con datos extraídos de fichas simuladas.
+    <b>¿De dónde sale esto?</b> Un metaanálisis publicado puede incluir esta figura para mostrar los efectos de cada estudio y el resumen. La siguiente demo usa ejemplos simulados y sirve para leerla; en la <a href="#practica-metaanalisis">práctica en vivo</a> construirás la tuya con datos extraídos de fichas simuladas.
   </div>
   <p class="body">Cada línea horizontal es un estudio. El <b>cuadrado</b> es su resultado y el <b>tamaño del cuadrado</b> suele representar el peso estadístico del estudio, no directamente su número de participantes. La <b>línea horizontal</b> es el intervalo de incertidumbre. El <b>diamante</b> al final combina todos.</p>
   <p class="body">La línea vertical en el centro es el "sin efecto" (efecto = 0). Si el intervalo de un estudio <b>no toca esa línea</b>, el resultado es estadísticamente significativo para ese estudio.</p>
 
-  <div class="mini coral" style="margin-bottom:12px;"><p><b>¿De dónde salieron los Estudios A, B, C, D y E?</b> Son datos <b>ficticios creados para esta demo</b>. No los busques en Scopus — no existen. En un meta-análisis real, cada fila viene de un artículo publicado del que el investigador extrajo manualmente: el número de participantes (N), el tamaño del efecto (d) y el error estándar (SE). Ese proceso de extracción puede tomar semanas por artículo.</p></div>
+  <div class="mini coral" style="margin-bottom:12px;"><p><b>¿De dónde salieron los Estudios A, B, C, D y E?</b> Son datos <b>ficticios creados para esta demo</b>. No los busques en Scopus — no existen. En un meta-análisis real, cada fila viene de un artículo publicado del que el investigador extrajo manualmente: el número de participantes (N), el tamaño del efecto (d) y el error estándar (SE). Según la medida, también puedes empezar con N, media y DE por grupo, o copiar r y N.</p></div>
   <p class="body"><b>Mueve los deslizadores</b> para acercar o separar los estudios, y cambia entre <b>fijos</b> y <b>aleatorios</b>. Observa la heterogeneidad y cómo cambia el diamante.</p>
   <div class="tool">
     <div class="seg" id="seg"><button data-m="fixed" class="on">Efectos fijos</button><button data-m="random">Efectos aleatorios</button></div>
@@ -233,20 +233,29 @@
   </div>
   <div class="mini amber" style="margin-top:4px;"><p><b>Ojo:</b> un funnel asimétrico <b>no prueba</b> que falten estudios ni que haya fraude — solo lo hace <b>sospechar</b>. Es una señal para investigar.</p></div>
 
-  <!-- RUTA PICO PROPIA -->
-  <h2 id="desde-cero" class="sec">No encontraste un metaanálisis: haz el tuyo desde los estudios primarios</h2>
-  <p class="body"><b>Que no encuentres una revisión previa no te impide hacer una.</b> Tampoco significa que falten estudios primarios. Cambia la búsqueda: ya no buscas metaanálisis, buscas investigaciones que midieron el resultado de tu pregunta.</p>
+  <section aria-labelledby="desde-cero">
+  <h2 id="desde-cero" class="sec">¿No encontraste un metaanálisis? Empieza con un artículo original</h2>
+  <p class="body">Hay dos búsquedas distintas. Primero buscaste si alguien ya combinó la evidencia. Si no encontraste un metaanálisis, todavía puedes buscar <strong>estudios primarios</strong>: artículos donde los autores reunieron sus propios datos. Son esos resultados, no los de Biblioshiny, los que se usan para el cálculo.</p>
+  <div class="mini teal"><p><b>Ejemplo que vamos a seguir:</b> en universitarios, ¿un taller de sueño reduce los minutos para quedarse dormido, frente a una lista de espera, después de 4 semanas? Vamos a trabajar con ensayos que comparan dos grupos distintos.</p></div>
   <ol class="body" style="padding-left:24px;line-height:1.65">
-    <li><b>Define qué entra antes de buscar.</b> Escribe población, intervención/exposición, comparador, resultado, diseño y momento de medición. Ejemplo del taller: universitarios, taller de sueño vs. lista de espera, latencia en minutos a cuatro semanas, ensayos de grupos independientes.</li>
-    <li><b>Busca los estudios que generaron los datos.</b> Quita <code>meta-analysis[pt]</code>. Para ensayos de intervención, una búsqueda exploratoria podría empezar con <code>(student*[tiab] OR universit*[tiab]) AND (sleep[tiab] OR insomnia[tiab]) AND (intervention*[tiab] OR training[tiab])</code>. No es una estrategia exhaustiva: amplía sinónimos y fuentes, y guarda base, fecha, ecuación, filtros y recuento.</li>
-    <li><b>Selecciona los estudios, no los resultados que te gustan.</b> Quita duplicados, revisa título/resumen y luego texto completo. Anota el motivo de exclusión. Dos artículos del mismo ensayo no son dos efectos independientes. En un trabajo formal, define un proceso de revisión y evalúa el riesgo de sesgo con una herramienta apropiada al diseño.</li>
-    <li><b>Extrae una comparación independiente por fila.</b> Busca tablas de resultados y suplementos. Registra DOI o enlace, tabla/página, grupos, desenlace, unidad y tiempo. Si una DE falta, deja vacío y anota qué falta; no pongas cero. Conserva ese estudio en el inventario y verifica si puedes obtener el dato o derivarlo con un método justificado.</li>
-    <li><b>Elige la medida antes de combinar.</b> Misma unidad: diferencia de medias; mismo constructo en escalas distintas: g de Hedges con el mismo sentido de escala; correlaciones comparables: r y n; eventos: conteos 2×2 para OR cuando sea apropiado. No mezcles estas medidas ni comparaciones dependientes como si fueran independientes.</li>
-    <li><b>Calcula, grafica e interpreta.</b> Si al menos dos estudios independientes responden una pregunta suficientemente similar y tienes datos utilizables, <a href="#meta-lab-pro">captura tus filas en el laboratorio</a> y justifica el modelo. Guarda matriz y gráfica; reporta efecto combinado, IC, heterogeneidad y límites. Si hay cero, uno o estudios no comparables, <b>no calcules un efecto combinado</b>: describe por separado lo encontrado y el motivo.</li>
+    <li><b>Escribe qué artículo te serviría.</b> Debe estudiar universitarios, comparar taller con lista de espera y medir minutos para dormir a las 4 semanas. Si mide solamente horas totales de sueño, responde otra pregunta. <b>Te queda:</b> una frase con tus criterios.</li>
+    <li><b>Busca en PubMed artículos que sí midieron eso.</b> Quita el filtro «Meta-Analysis». Como primer intento, copia <code>(students OR university) AND (insomnia OR "sleep onset latency") AND (intervention OR training)</code>. Abre un resultado: si Métodos describe una muestra propia y Resultados compara sus grupos, es candidato. Si el artículo resume lo que hicieron otros, úsalo para encontrar referencias, no como otra fila. Para una revisión formal amplía términos y fuentes. <b>Te queda:</b> la búsqueda guardada con fecha y lista de candidatos sin duplicados.</li>
+    <li><b>Decide cuáles entran.</b> Revisa título y resumen, luego el texto completo. Compara cada artículo con los criterios del paso 1. Si el resumen no dice cuándo midieron, marca «Incierto» hasta revisar el texto. Si dos artículos describen el mismo ensayo, no cuentes dos veces a las mismas personas. <b>Te queda:</b> una lista de incluidos, excluidos con motivo e inciertos.</li>
+    <li><b>Llena una fila con la tabla de resultados.</b> Busca «Tabla 2», «Resultados» o el suplemento. Para este ejemplo, copia los participantes que aportaron datos (<b>N</b>), los minutos promedio y la desviación estándar (<b>DE</b>) de cada grupo. Anota el enlace y la tabla. Si falta una DE, deja la celda vacía, anota el motivo y revisa el suplemento. No pongas cero ni copies el error estándar como si fuera DE.
+    <div class="mini teal" style="margin-top:8px"><p><strong>Fila simulada:</strong> Taller: N=30, media=19 min, DE=5 min. Lista de espera: N=30, media=22 min, DE=5 min. Fuente del ejemplo: Tabla 2 simulada, semana 4. La diferencia de ese estudio es <b>19 − 22 = −3 minutos</b>. El signo negativo indica que el grupo del taller tardó menos. No es el resultado combinado.</p></div></li>
+    <li><b>Comprueba si puedes juntar las filas.</b> ¿Tienes al menos dos estudios independientes con una pregunta comparable, mismo desenlace y momento comparable, y datos utilizables? <b>Sí:</b> usa una sola medida y abre el laboratorio. Para minutos en ambos grupos, el <a href="laboratorio-metaanalisis.html">laboratorio</a> permite trabajar en la misma unidad; el nuevo taller guiado utiliza <i>g</i> de Hedges para la práctica estandarizada con medias. <b>No:</b> reporta qué encontraste y qué impide combinarlo. Puedes mostrar un estudio individual; no lo llames metaanálisis.</li>
+    <li><b>Haz el forest plot y explica su resultado.</b> En el laboratorio captura los estudios que pasaron el paso anterior: una fila por estudio independiente. Cada punto es una estimación, su línea es su intervalo de confianza y el diamante resume los estudios. Guarda matriz y gráfica, y escribe en una frase: qué se comparó, en qué dirección apunta el estimado y cuánta incertidumbre queda. Después repite quitando un estudio a la vez y anota si la conclusión cambia.</li>
   </ol>
-  <div class="mini teal"><p><b>Tu primer paso hoy:</b> toma un texto completo, intenta rellenar una fila y anota de dónde viene cada cifra. Dos filas válidas te permiten practicar el cálculo; no hacen por sí solas una revisión sistemática.</p>
-  <p><a href="plantilla-extraccion-pico.tsv" download><b>Descargar plantilla de búsqueda, selección y extracción</b></a> · <a href="practica-metaanalisis.html">Ensayar antes con el ejemplo guiado</a>.</p></div>
+  <div class="mini indigo"><p><b>¿Nunca has hecho esto?</b> Primero ensaya los cuatro pasos con un corpus simulado en el <a href="#taller-cribado">taller guiado de esta misma sesión</a>. Para ir directo de números a gráfico, usa el <a href="practica-metaanalisis.html">ejemplo resuelto</a>. Para trabajar con tus artículos, <a href="plantilla-extraccion-pico.tsv" download>descarga la plantilla de búsqueda, selección y extracción</a>.</p></div>
   <p class="body"><small>Manual Cochrane: <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04">búsqueda y selección</a> · <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05">extracción</a> · <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">síntesis estadística</a> · <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12">alternativas cuando no es apropiado combinar</a>.</small></p>
+  </section>
+
+  <section id="taller-cribado" class="mini indigo" style="padding:18px 20px;margin:18px 0">
+    <h2 style="font-size:21px;margin-top:0">Taller guiado · De la búsqueda al forest plot</h2>
+    <p>Practica cómo decidir qué artículos entran, de dónde salen los números y cómo cambia el efecto al quitar un estudio. Empieza con el ejemplo simulado o carga tus referencias. Cargar referencias no extrae resultados automáticamente.</p>
+    <p><a href="taller-guiado-metaanalisis.html">Abrir el taller en pantalla completa</a> · <a href="#ruta-aplicada">Continuar con los módulos de la sesión</a>.</p>
+    <iframe title="Taller guiado: búsqueda, selección, extracción y forest plot" id="taller-cribado-marco" src="taller-guiado-metaanalisis.html?integrado=1" loading="lazy" style="display:block;width:100%;height:730px;border:1px solid var(--border);border-radius:14px;background:white"></iframe>
+  </section>
 
   <section id="ruta-aplicada" class="mini indigo" style="padding:18px 20px;margin:18px 0">
     <h2 style="font-size:21px;margin-top:0">Ruta aplicada · De tu tema a tu propio metaanálisis</h2>
@@ -494,5 +503,21 @@
  const resize=()=>{frame.style.height=Math.max(550,Math.ceil(node.getBoundingClientRect().height)+28)+'px';};
  resize();if(window.ResizeObserver)new ResizeObserver(resize).observe(node);
 }catch{}});})();
-</script></body>
+</script><script>
+(function(){
+  var frame=document.getElementById("taller-cribado-marco");
+  if(!frame)return;
+  frame.addEventListener("load",function(){
+    try {
+      var body=frame.contentDocument.body;
+      var wrap=body.querySelector(".wrap");
+      if(!wrap)return;
+      var resize=function(){ frame.style.height=Math.ceil(wrap.getBoundingClientRect().height+40)+"px"; };
+      resize();
+      if(window.ResizeObserver)new ResizeObserver(resize).observe(wrap);
+    }catch(error){ /* Tiene alternativa en pantalla completa. */ }
+  });
+})();
+</script>
+</body>
 </html>

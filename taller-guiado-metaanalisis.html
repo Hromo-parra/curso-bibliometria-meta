@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller Guiado de Meta-análisis · Paso a Paso</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --primary: #1e3a5f;
+      --accent: #0d9488;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    header.top {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    header.top h1 { margin: 0 0 6px 0; font-size: 1.5rem; color: var(--primary); }
+    header.top p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .step-btn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.15);
+      background: #f8fafc;
+    }
+    .step-num { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .step-title { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+
+    section.panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    section.panel.active { display: block; }
+    h2 { margin: 0 0 10px 0; font-size: 1.2rem; color: var(--primary); }
+    .sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 16px 0; }
+
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-light { background: #e2e8f0; color: var(--ink); }
+    .btn-inc { background: #dcfce7; color: var(--ok); border: 1px solid #86efac; }
+    .btn-exc { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+    .btn-unc { background: #fef3c7; color: var(--warn); border: 1px solid #fcd34d; }
+
+    .counts {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+      font-size: 0.88rem;
+    }
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid var(--line);
+      font-weight: 600;
+    }
+
+    .rec-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fafbfc;
+    }
+    .rec-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .rec-title { font-weight: 700; font-size: 0.98rem; }
+    .rec-meta { font-size: 0.82rem; color: var(--muted); }
+    .rec-abs { font-size: 0.88rem; color: #334155; margin: 8px 0 10px 0; }
+    .rec-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
+    th, td { border: 1px solid #e2e8f0; padding: 7px 8px; text-align: center; }
+    th { background: #0f172a; color: #fff; }
+    td input[type="text"], td input[type="number"], select {
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-val { font-size: 1.35rem; font-weight: 700; margin: 2px 0; }
+    .stat-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .interp {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .chart-box {
+      background: #fafafa;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      height: 360px;
+      position: relative;
+    }
+    .nav-footer { display: flex; justify-content: space-between; margin-top: 18px; }
+    .stepper{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+    .step-btn:focus-visible,.btn:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+    #metaForestSVG{width:100%;display:block;height:auto;min-width:520px}
+    .chart-box{height:auto!important;overflow:auto}
+    @media(max-width:540px){body{padding:10px}section.panel,header.top{padding:14px}.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-footer{gap:8px;flex-wrap:wrap}input[type=file]{max-width:100%}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Taller Guiado de Meta-análisis · Escala Pequeña</h1>
+    <p>Practica el recorrido completo: reunir referencias, decidir cuáles sirven, copiar sus datos y ver el resultado. Los archivos se leen en tu navegador y el trabajo no se guarda automáticamente. Exporta antes de cerrar.</p>
+    <p><a href="leccion6.html#desde-cero" target="_top">Volver a la ruta desde cero de la sesión 6</a></p>
+  </header>
+
+  <nav class="stepper" aria-label="Pasos del taller">
+    <button class="step-btn active" onclick="goStep(1)">
+      <div class="step-num">Paso 1</div>
+      <div class="step-title">Reúne artículos</div>
+    </button>
+    <button class="step-btn" onclick="goStep(2)">
+      <div class="step-num">Paso 2</div>
+      <div class="step-title">Decide cuáles entran</div>
+    </button>
+    <button class="step-btn" onclick="goStep(3)">
+      <div class="step-num">Paso 3</div>
+      <div class="step-title">Copia los datos</div>
+    </button>
+    <button class="step-btn" onclick="goStep(4)">
+      <div class="step-num">Paso 4</div>
+      <div class="step-title">Calcula y comprueba</div>
+    </button>
+  </nav>
+
+  <!-- PASO 1 -->
+  <section id="step-1" class="panel active">
+    <h2>1. Carga tu búsqueda o inicia con un ejemplo</h2>
+    <p class="sub">¿Primera vez? Pulsa <b>Cargar ejemplo simulado</b>. Este taller no busca ni descarga artículos. Si ya tienes una búsqueda, carga un CSV con una columna <code>title</code> o <code>título</code> y, si están disponibles, autores, año, resumen y DOI. También se admite JSON con una lista de registros. Una ficha importada no contiene automáticamente los datos del análisis.</p>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+      <input type="file" id="file-input" accept=".csv,.json" onchange="handleFileUpload(event)" />
+      <button class="btn btn-primary" onclick="loadSampleCorpus()">Cargar ejemplo simulado (sueño y memoria)</button>
+      <button class="btn btn-light" onclick="clearCorpus()">Limpiar todo</button>
+    </div>
+
+    <div class="counts" id="step1-summary"></div>
+    <div id="upload-feedback" role="status" style="margin-bottom:8px"></div>
+    <div id="preview-box" style="font-size:0.86rem; color:var(--muted);"></div>
+
+    <div class="nav-footer">
+      <span></span>
+      <button class="btn btn-accent" onclick="goStep(2)">Ir a Selección →</button>
+    </div>
+  </section>
+
+  <!-- PASO 2 -->
+  <section id="step-2" class="panel">
+    <h2>2. Selección / Cribado paso a paso</h2>
+    <p class="sub">Para el ejemplo simulado, incluye solo adultos universitarios sanos que midieron <b>calidad del sueño</b> y <b>memoria de trabajo</b> y reportaron una correlación de Pearson. Para tu proyecto usa tus propios criterios. Si solo tienes el resumen, contrasta con el texto completo antes de confirmar. Quita duplicados y no cuentes dos veces la misma muestra. <strong>Incluir</strong> pasa a extracción; <strong>Excluir</strong> registra motivo; <strong>Incierto</strong> se conserva sin borrar para revisarlo luego.</p>
+
+    <div class="counts" id="step2-counts"></div>
+    <div id="screening-list"></div>
+    <details id="sample-key" hidden><summary>Ver solución del cribado simulado</summary><p>Incluye S1, S2 y S5. Excluye S3: población clínica. Excluye S4: midió exposición a pantallas, no calidad del sueño. Estos registros son ficticios y no se citan como evidencia.</p></details>
+
+    <div class="nav-footer">
+      <button class="btn btn-light" onclick="goStep(1)">← Volver a Búsqueda</button>
+      <button class="btn btn-accent" onclick="prepareExtractionAndGo()">Pasar Incluidos a Extracción →</button>
+    </div>
+  </section>
+
+  <!-- PASO 3 -->
+  <section id="step-3" class="panel">
+    <h2>3. Extracción de datos en los estudios incluidos</h2>
+    <p class="sub">La medida depende de lo que reportan los estudios. El ejemplo simulado usa <b>r de Pearson</b>: copia <b>r</b> de Resultados (no el valor p) y <b>N</b>, el número de personas que aportaron ambos datos. Para dos grupos, copia N, media y desviación estándar (DE), no error estándar. Si falta un dato, déjalo vacío y anota dónde buscaste. Una fila manual comienza vacía.</p>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+      <label><strong>Medida del efecto:</strong>
+        <select id="measure-type" onchange="changeMeasure()">
+          <option value="corr">Correlación (r de Pearson y N)</option>
+          <option value="means">g de Hedges (N, media, DE por grupo)</option>
+          <option value="or">Odds Ratio (tabla 2x2: a, b, c, d)</option>
+        </select>
+      </label>
+      <button class="btn btn-light" onclick="addManualExtractionRow()">+ Agregar fila manual</button>
+    </div>
+    <details><summary>¿Qué va en a, b, c y d si elegí OR?</summary><p>Define primero el evento (por ejemplo, logró dormirse en menos de 20 minutos). <b>a</b>: sí ocurrió con intervención; <b>b</b>: no ocurrió con intervención; <b>c</b>: sí ocurrió en el comparador; <b>d</b>: no ocurrió en el comparador. Son personas, no porcentajes. Un cero observado no es un dato faltante; este módulo no combina tablas con ceros.</p></details>
+
+    <div style="overflow-x:auto;">
+      <table id="extract-table">
+        <caption style="text-align:left;margin:8px 0">Una fila por estudio independiente. En «Nota» anota fuente, página y momento de medición.</caption>
+        <thead id="extract-thead"></thead>
+        <tbody id="extract-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-light" onclick="goStep(2)">← Volver a Selección</button>
+      <button class="btn btn-accent" onclick="goToCalculation()">Calcular y Graficar →</button>
+    </div>
+  </section>
+
+  <!-- PASO 4 -->
+  <section id="step-4" class="panel">
+    <h2>4. Meta-análisis, Forest Plot y Sensibilidad (leave-one-out)</h2>
+    <p class="sub">Se necesitan al menos dos estudios independientes y comparables para calcular el efecto combinado. El modelo de <b>efecto común</b> supone un mismo efecto subyacente; <b>efectos aleatorios</b> permite que varíe entre estudios y estima un promedio. No elijas el modelo por el valor p. Con pocos estudios, la heterogeneidad y el promedio son inciertos.</p>
+    <details><summary>¿Qué significa el valor nulo?</summary><p>Para r o g, 0 significa que no hay asociación lineal o diferencia, respectivamente. Para OR, 1 significa que las <i>odds</i> (eventos ÷ no eventos) son iguales: cualquier cantidad dividida por sí misma vale 1. Por ejemplo, 10 eventos y 20 no eventos en cada grupo dan (10/20) ÷ (10/20) = 1.</p></details>
+
+    <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+      <label><input type="radio" name="metaModel" value="random" checked onchange="runMeta()"> Efectos aleatorios (DerSimonian-Laird)</label>
+      <label><input type="radio" name="metaModel" value="fixed" onchange="runMeta()"> Efecto común</label>
+      <button class="btn btn-light" onclick="exportMatrixCSV()">Descargar matriz CSV</button>
+      <button class="btn btn-light" onclick="exportLogJSON()">Descargar bitácora JSON</button>
+      <button class="btn btn-light" id="export-forest" onclick="exportForest()" disabled>Descargar forest plot (SVG)</button>
+    </div>
+
+    <div class="cards" id="meta-cards"></div>
+    <div class="interp" id="meta-interp" aria-live="polite"></div>
+    <div id="leave-one-out"></div>
+
+    <div class="chart-box">
+      <svg id="metaForestSVG" role="img" aria-label="Forest plot con efectos e intervalos de confianza"></svg>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-light" onclick="goStep(3)">← Volver a Extracción</button>
+      <span></span>
+    </div>
+  </section>
+</div>
+
+<script>
+const SAMPLE_CORPUS = [
+  { id:"S1", title:"Calidad del sueño y tarea n-back", year:2021, abstract:"Universitarios sanos. Mayor puntuación = mejor sueño y más aciertos. Resultados: r = 0.34, N = 80." },
+  { id:"S2", title:"Calidad del sueño y memoria de trabajo", year:2022, abstract:"Otra muestra de universitarios sanos. Mayor puntuación = mejor sueño y mejor memoria. Tabla 2: r = 0.28, N = 110." },
+  { id:"S3", title:"Sueño y memoria en pacientes con insomnio", year:2020, abstract:"Pacientes clínicos, no universitarios sanos." },
+  { id:"S4", title:"Pantallas nocturnas y memoria", year:2023, abstract:"Mide minutos de pantalla. No midió calidad del sueño." },
+  { id:"S5", title:"Calidad del sueño y amplitud de memoria de trabajo", year:2024, abstract:"Tercera muestra independiente de universitarios sanos. Las escalas apuntan en la misma dirección. Tabla 3: r = 0.12, N = 140." }
+].map(r=>({...r,authors:"Caso ficticio "+r.id,doi:"",status:"pendiente",reason:""}));
+let corpus = [];
+let extractionRows = [];
+let savedRows = new Map();
+let sampleMode = false;
+let currentMeasure = "corr";
+let resultSnapshot = null;
+
+function goStep(stepNum) {
+  document.querySelectorAll("section.panel").forEach(p => p.classList.remove("active"));
+  document.getElementById(`step-${stepNum}`).classList.add("active");
+  document.querySelectorAll(".step-btn").forEach((b, idx) => {
+    b.classList.toggle("active", idx === stepNum - 1);
+    if(idx===stepNum-1)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+  });
+  if (stepNum === 2) renderScreening();
+  if (stepNum === 4) runMeta();
+  if(stepNum!==1 || document.activeElement?.closest(".stepper,.nav-footer")){
+    const h=document.querySelector("#step-"+stepNum+" h2"); h.tabIndex=-1; h.focus({preventScroll:true}); h.scrollIntoView({block:"nearest"});
+  }
+}
+
+function replaceCorpus(records, simulated) {
+  corpus=records; extractionRows=[]; savedRows=new Map(); sampleMode=simulated;
+  document.getElementById("sample-key").hidden=!simulated;
+  renderStep1Summary(); renderScreening(); renderExtractionTable();
+}
+
+function loadSampleCorpus() {
+  if (corpus.length || extractionRows.length) {
+    if (!confirm("Se reemplazará el trabajo actual. Exporta antes si quieres conservarlo. ¿Continuar?")) return;
+  }
+  replaceCorpus(SAMPLE_CORPUS.map(r=>({...r})),true);
+  document.getElementById("upload-feedback").textContent="Ejemplo ficticio cargado. Continúa a Selección.";
+}
+
+function clearCorpus() {
+  if ((corpus.length || extractionRows.length) && !confirm("¿Limpiar el trabajo de este taller? Exporta primero si lo necesitas.")) return;
+  replaceCorpus([],false);
+  document.getElementById("upload-feedback").textContent="";
+  document.getElementById("file-input").value="";
+}
+
+function handleFileUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const box=document.getElementById("upload-feedback");
+  event.target.value="";
+  if (file.size>5e6) {box.textContent="El archivo es demasiado grande para esta práctica (máx. 5 MB).";return;}
+  file.text().then(text=>{
+    let rows;
+    text=text.replace(/^\uFEFF/,"");
+    if (/\.json$/i.test(file.name)) {
+      const j=JSON.parse(text); rows=Array.isArray(j)?j:j?.records;
+    } else if (/\.csv$/i.test(file.name)) rows=parseSimpleCSV(text);
+    if (!Array.isArray(rows)||!rows.length) throw Error("No encontré registros válidos.");
+    const normalized=rows.map((r,i)=>{
+      if (!r||typeof r!=="object"||Array.isArray(r)) throw Error("Cada registro debe tener título.");
+      const val=(...keys)=>String(keys.map(k=>r[k]).find(v=>v!==undefined&&v!==null)??"").trim();
+      const title=val("title","titulo","título","Title");
+      if(!title)throw Error("Falta el título en el registro "+(i+1)+".");
+      const doi=val("doi","DOI").replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,"").toLowerCase();
+      return {id:"R"+(i+1),title,authors:val("authors","autores","author","Authors"),year:val("year","año","ano","publication year","Publication Year"),abstract:val("abstract","resumen","Abstract"),doi,status:"pendiente",reason:""};
+    });
+    if ((corpus.length||extractionRows.length) && !confirm("Se reemplazará el trabajo actual. ¿Cargar los registros nuevos?")) return;
+    const first=new Map();
+    normalized.forEach(r=>{if(r.doi && first.has(r.doi)){r.duplicateOf=first.get(r.doi);}else if(r.doi){first.set(r.doi,r.id);}});
+    replaceCorpus(normalized,false);
+    box.textContent="Carga completa: "+normalized.length+" registros. Revisa posibles duplicados y los criterios en el paso 2.";
+  }).catch(e=>{box.textContent="No se cargó el archivo: "+e.message;});
+}
+
+function parseSimpleCSV(text) {
+  const first=text.split(/\r?\n/,1)[0];
+  const sep=first.replace(/"[^"]*"/g,"").split(";").length>first.replace(/"[^"]*"/g,"").split(",").length?";":",";
+  const rows=[]; let line=[], cell="", quoted=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(ch==='"'){
+      if(quoted && text[i+1]==='"'){cell+='"';i++;}
+      else if(quoted || cell.length===0)quoted=!quoted;
+      else cell+=ch;
+    }else if(!quoted&&(ch===sep||ch==="\r"||ch==="\n")){
+      line.push(cell);cell="";
+      if(ch!==sep){if(ch==="\r"&&text[i+1]==="\n")i++;if(line.some(c=>c.trim()))rows.push(line);line=[];}
+    }else cell+=ch;
+  }
+  if(quoted)throw Error("Hay comillas sin cerrar en el CSV.");
+  line.push(cell); if(line.some(c=>c.trim()))rows.push(line);
+  const head=(rows.shift()||[]).map(h=>h.trim().toLowerCase());
+  if(!head.some(h=>["title","titulo","título"].includes(h)))throw Error("El CSV necesita una columna title o título.");
+  return rows.map((r,i)=>{
+    if(r.length!==head.length)throw Error("Hay un número incorrecto de columnas en la fila "+(i+2)+".");
+    return Object.fromEntries(head.map((h,j)=>[h,r[j]]));
+  });
+}
+
+function renderStep1Summary() {
+  const box = document.getElementById("step1-summary");
+  const prev = document.getElementById("preview-box");
+  box.innerHTML = `<span class="pill">Registros cargados: ${corpus.length}</span>`;
+  prev.innerHTML = corpus.length
+    ? `Primeros títulos: ${corpus.slice(0, 3).map(r => `<strong>${escapeHtml(r.title)}</strong>`).join(" · ")}`
+    : "Aún no hay registros cargados.";
+}
+
+function renderScreening() {
+  const inc = corpus.filter(r => r.status === "incluir").length;
+  const exc = corpus.filter(r => r.status === "excluir").length;
+  const unc = corpus.filter(r => ["incierto","pendiente"].includes(r.status)).length;
+
+  document.getElementById("step2-counts").innerHTML = `
+    <span class="pill">Total: ${corpus.length}</span>
+    <span class="pill" style="background:#dcfce7;">Incluidos: ${inc}</span>
+    <span class="pill" style="background:#fee2e2;">Excluidos: ${exc}</span>
+    <span class="pill" style="background:#fef3c7;">Inciertos o pendientes: ${unc}</span>
+  `;
+
+  const list = document.getElementById("screening-list");
+  if (!corpus.length) {
+    list.innerHTML = `<p style="color:var(--muted);">Carga un archivo o el ejemplo en el Paso 1 para comenzar el cribado.</p>`;
+    return;
+  }
+
+  list.innerHTML = corpus.map((r, i) => `
+    <div class="rec-card">
+      <div class="rec-head">
+        <div class="rec-title">${r.id} · ${escapeHtml(r.title)}</div>
+        <div class="rec-meta">${escapeHtml(r.authors)} ${r.year ? `(${escapeHtml(String(r.year))})` : ""} ${r.doi ? " · DOI: "+escapeHtml(r.doi) : ""} ${r.duplicateOf ? " · Posible duplicado de "+r.duplicateOf : ""} · Estado actual: <strong>${r.status.toUpperCase()}</strong></div>
+      </div>
+      <div class="rec-abs">${escapeHtml(r.abstract || "Sin resumen disponible.")}</div>
+      <div class="rec-actions">
+        <button class="btn btn-inc" onclick="setStatus(${i}, 'incluir')">Incluir</button>
+        <button class="btn btn-exc" onclick="setStatus(${i}, 'excluir')">Excluir</button>
+        <button class="btn btn-unc" onclick="setStatus(${i}, 'incierto')">Incierto</button>
+        <input type="text" aria-label="Motivo de exclusión o duda" placeholder="Motivo de exclusión o duda" value="${escapeHtml(r.reason)}" oninput="setReason(${i}, this.value)" style="min-width:220px;" />
+      </div>
+    </div>
+  `).join("");
+}
+
+function setStatus(i, status) {
+  const reg=corpus[i];
+  reg.status=status;
+  if(status!=="incluir"){
+    extractionRows.filter(r=>r.key===reg.id).forEach(r=>savedRows.set(r.key,r));
+    extractionRows=extractionRows.filter(r=>r.key!==reg.id);
+    renderExtractionTable();
+  }
+  renderScreening();
+}
+
+function setReason(i, reason) {
+  corpus[i].reason = reason;
+}
+
+function blankRow(study,key,simulated) {
+  return {use:true,study,key,simulated,r:"",n:"",n1:"",m1:"",sd1:"",n2:"",m2:"",sd2:"",a:"",b:"",c:"",d:"",note:""};
+}
+
+function prepareExtractionAndGo() {
+  extractionRows.forEach(row=>{if(row.key)savedRows.set(row.key,row);});
+  const seen=new Set();
+  const included=corpus.filter(r=>r.status==="incluir").filter(r=>{
+    if (r.doi && seen.has(r.doi)) return false;
+    if(r.doi)seen.add(r.doi);
+    return true;
+  });
+  extractionRows=extractionRows.filter(row=>!row.key).concat(included.map(r=>savedRows.get(r.id)||blankRow(r.id+" · "+r.title,r.id,sampleMode)));
+  renderExtractionTable();
+  goStep(3);
+}
+
+function changeMeasure() {
+  currentMeasure = document.getElementById("measure-type").value;
+  renderExtractionTable();
+}
+
+function addManualExtractionRow() {
+  extractionRows.push(blankRow("Estudio "+(extractionRows.length+1),"",sampleMode));
+  renderExtractionTable();
+}
+
+function renderExtractionTable() {
+  const thead = document.getElementById("extract-thead");
+  const tbody = document.getElementById("extract-tbody");
+
+  if (currentMeasure === "corr") {
+    thead.innerHTML = `<tr><th>Usar</th><th>Estudio</th><th>r</th><th>N</th><th>Nota / Faltante</th><th>Quitar</th></tr>`;
+  } else if (currentMeasure === "means") {
+    thead.innerHTML = `<tr><th>Usar</th><th>Estudio</th><th>N1</th><th>M1</th><th>DE1</th><th>N2</th><th>M2</th><th>DE2</th><th>Nota</th><th>Quitar</th></tr>`;
+  } else {
+    thead.innerHTML = `<tr><th>Usar</th><th>Estudio</th><th>a (ev. exp)</th><th>b (no ev. exp)</th><th>c (ev. ctrl)</th><th>d (no ev. ctrl)</th><th>Nota</th><th>Quitar</th></tr>`;
+  }
+
+  tbody.innerHTML = extractionRows.map((row, idx) => {
+    let cells = `
+      <td><input type="checkbox" ${row.use ? "checked" : ""} oninput="updateRow(${idx}, 'use', this.checked)" /></td>
+      <td><input type="text" value="${escapeHtml(row.study)}" oninput="updateRow(${idx}, 'study', this.value)" style="width:150px;" /></td>
+    `;
+    if (currentMeasure === "corr") {
+      cells += `
+        <td><input type="number" step="any" min="-1" max="1" value="${row.r}" oninput="updateRow(${idx}, 'r', numOrEmpty(this.value))" style="width:75px;" /></td>
+        <td><input type="number" min="4" value="${row.n}" oninput="updateRow(${idx}, 'n', numOrEmpty(this.value))" style="width:75px;" /></td>
+      `;
+    } else if (currentMeasure === "means") {
+      cells += `
+        <td><input type="number" min="2" value="${row.n1}" oninput="updateRow(${idx}, 'n1', numOrEmpty(this.value))" style="width:58px;" /></td>
+        <td><input type="number" step="any" value="${row.m1}" oninput="updateRow(${idx}, 'm1', numOrEmpty(this.value))" style="width:65px;" /></td>
+        <td><input type="number" step="any" min="0" value="${row.sd1}" oninput="updateRow(${idx}, 'sd1', numOrEmpty(this.value))" style="width:65px;" /></td>
+        <td><input type="number" min="2" value="${row.n2}" oninput="updateRow(${idx}, 'n2', numOrEmpty(this.value))" style="width:58px;" /></td>
+        <td><input type="number" step="any" value="${row.m2}" oninput="updateRow(${idx}, 'm2', numOrEmpty(this.value))" style="width:65px;" /></td>
+        <td><input type="number" step="any" min="0" value="${row.sd2}" oninput="updateRow(${idx}, 'sd2', numOrEmpty(this.value))" style="width:65px;" /></td>
+      `;
+    } else {
+      cells += `
+        <td><input type="number" min="0" value="${row.a}" oninput="updateRow(${idx}, 'a', numOrEmpty(this.value))" style="width:60px;" /></td>
+        <td><input type="number" min="0" value="${row.b}" oninput="updateRow(${idx}, 'b', numOrEmpty(this.value))" style="width:60px;" /></td>
+        <td><input type="number" min="0" value="${row.c}" oninput="updateRow(${idx}, 'c', numOrEmpty(this.value))" style="width:60px;" /></td>
+        <td><input type="number" min="0" value="${row.d}" oninput="updateRow(${idx}, 'd', numOrEmpty(this.value))" style="width:60px;" /></td>
+      `;
+    }
+    cells += `
+      <td><input type="text" placeholder="Ej. falta DE" value="${escapeHtml(row.note)}" oninput="updateRow(${idx}, 'note', this.value)" style="width:120px;" /></td>
+      <td><button class="btn btn-light" onclick="deleteRow(${idx})">✕</button></td>
+    `;
+    return `<tr>${cells}</tr>`;
+  }).join("");
+  if (!extractionRows.length) tbody.innerHTML='<tr><td colspan="11">Sin filas. Incluye registros en el paso 2 o agrega una fila manual si ya revisaste el artículo.</td></tr>';
+  const labels=currentMeasure==="corr"?["Usar","Estudio","r de Pearson","N","Nota"]:currentMeasure==="means"?["Usar","Estudio","N intervención","Media intervención","DE intervención","N comparador","Media comparador","DE comparador","Nota"]:["Usar","Estudio","Eventos intervención","No eventos intervención","Eventos comparador","No eventos comparador","Nota"];
+  tbody.querySelectorAll("tr").forEach((tr,i)=>{
+    tr.querySelectorAll("input").forEach((el,j)=>el.setAttribute("aria-label",labels[j]+" fila "+(i+1)));
+    const button=tr.querySelector("button"); if(button)button.setAttribute("aria-label","Quitar fila "+(i+1));
+  });
+}
+
+function numOrEmpty(val) {
+  return val === "" ? "" : Number(val);
+}
+
+function updateRow(idx, field, value) {
+  extractionRows[idx][field] = value;
+  if (document.getElementById("step-4").classList.contains("active")) runMeta();
+}
+
+function deleteRow(idx) {
+  const row=extractionRows[idx];
+  if(!row || !confirm("¿Quitar esta fila de extracción? Para omitirla del cálculo sin borrarla usa «Usar»."))return;
+  if (row.key) {savedRows.delete(row.key); const reg=corpus.find(x=>x.id===row.key); if(reg)reg.status="incierto";}
+  extractionRows.splice(idx, 1);
+  renderExtractionTable();
+}
+
+function goToCalculation() {
+  goStep(4);
+}
+
+
+function estimate(r, measure) {
+  const finite=Number.isFinite;
+  const int=n=>Number.isInteger(n);
+  let yi,vi;
+  if(measure==="corr"){
+    if(!finite(r.r)||Math.abs(r.r)>=1||!int(r.n)||r.n<4)return null;
+    yi=Math.atanh(r.r); vi=1/(r.n-3);
+  }else if(measure==="means"){
+    const {n1,n2,m1,m2,sd1,sd2}=r;
+    if(!int(n1)||!int(n2)||n1<2||n2<2||![m1,m2,sd1,sd2].every(finite)||sd1<=0||sd2<=0)return null;
+    const df=n1+n2-2, sp=Math.sqrt(((n1-1)*sd1**2+(n2-1)*sd2**2)/df);
+    const J=1-3/(4*df-1), d=(m1-m2)/sp;
+    yi=J*d; vi=J**2*((n1+n2)/(n1*n2)+d**2/(2*(n1+n2)));
+  }else {
+    let {a,b,c,d}=r;
+    if(![a,b,c,d].every(v=>int(v)&&v>=0)||(a+b===0)||(c+d===0)||(a+c===0)||(b+d===0))return null;
+    // Educational module uses strictly positive 2x2 cells, without silent correction.
+    if([a,b,c,d].some(x=>x===0))return null;
+    yi=Math.log(a)+Math.log(d)-Math.log(b)-Math.log(c);
+    vi=1/a+1/b+1/c+1/d;
+  }
+  if(!finite(yi)||!finite(vi)||vi<=0)return null;
+  return {name:r.study,yi,vi};
+}
+
+function combine(studies, random) {
+  if(studies.length<2)return null;
+  const w=studies.map(s=>1/s.vi), total=w.reduce((a,b)=>a+b,0);
+  const mean=studies.reduce((a,s,i)=>a+w[i]*s.yi,0)/total;
+  const q=studies.reduce((a,s,i)=>a+w[i]*(s.yi-mean)**2,0), df=studies.length-1;
+  const c=total-w.reduce((a,b)=>a+b*b,0)/total;
+  const tau2=c>0?Math.max(0,(q-df)/c):0;
+  const i2=q>0?Math.max(0,100*(q-df)/q):0;
+  const wf=studies.map(s=>1/(s.vi+(random?tau2:0))), tf=wf.reduce((a,b)=>a+b,0);
+  const yi=studies.reduce((a,s,i)=>a+wf[i]*s.yi,0)/tf;
+  return {yi,vi:1/tf,q,i2,tau2};
+}
+
+const fmt=new Intl.NumberFormat("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
+function reportNumber(v){return v!==0&&(Math.abs(v)<0.005||Math.abs(v)>10000)?v.toExponential(2):fmt.format(v);}
+function displayScale(x){return currentMeasure==="corr"?Math.tanh(x):(currentMeasure==="or"?Math.exp(x):x);}
+function interval(x){const delta=1.96*Math.sqrt(x.vi);return [x.yi-delta,x.yi+delta];}
+function answer(x){return reportNumber(displayScale(x.yi))+" [IC 95% "+interval(x).map(v=>reportNumber(displayScale(v))).join(" a ")+"]";}
+
+function runMeta(){
+  const active=extractionRows.filter(r=>r.use);
+  const valid=active.map(r=>estimate(r,currentMeasure)).filter(Boolean);
+  const excluded=active.length-valid.length;
+  const random=document.querySelector('input[name="metaModel"]:checked').value==="random";
+  const combined=combine(valid,random);
+  const measure={corr:"r de Pearson",means:"g de Hedges (intervención − comparador)",or:"OR (intervención ÷ comparador)"}[currentMeasure];
+  const label=random?"efectos aleatorios (DerSimonian–Laird)":"efecto común";
+  const note=excluded?" "+excluded+" fila(s) activa(s) sin datos válidos; revisa el paso 3." :"";
+  const cards=document.getElementById("meta-cards");
+  const interp=document.getElementById("meta-interp");
+  const sensitivity=document.getElementById("leave-one-out");
+  cards.textContent="";
+  if(combined){
+    const [lo,hi]=interval(combined), includes=lo<=0&&hi>=0;
+    const nullVal=currentMeasure==="or"?1:0;
+    const direction=currentMeasure==="corr"?(combined.yi>0?"asociación positiva":combined.yi<0?"asociación negativa":"asociación combinada cercana al nulo"):
+      currentMeasure==="or"?(combined.yi>0?"mayores odds del evento en intervención":combined.yi<0?"menores odds del evento en intervención":"odds iguales en la estimación"):
+      (combined.yi>0?"media más alta en intervención":combined.yi<0?"media más baja en intervención":"diferencia centrada en cero");
+    interp.textContent=(sampleMode?"Ejemplo simulado. ":"")+"Con "+valid.length+" estudios y "+label+", "+measure+" = "+answer(combined)+". La estimación apunta a "+direction+". El intervalo "+(includes?"incluye":"no incluye")+" el valor nulo ("+nullVal+"). I² = "+combined.i2.toFixed(1)+"%; con pocos estudios esa estimación es imprecisa."+note;
+  } else {
+    interp.textContent=(sampleMode?"Ejemplo simulado. ":"")+(valid.length?"Solo hay un estudio utilizable: "+answer(valid[0])+". Puedes mostrarlo, pero no hay efecto combinado ni I².":"No hay estudios utilizables. Revisa la medida elegida y completa las filas válidas en el paso 3.")+note;
+  }
+  if(currentMeasure==="or"){
+    const note=document.createElement("p");note.textContent="Este taller no combina tablas con ceros o grupos sin participantes. No reemplaces una observación real con 0.5: documenta el caso y consulta con el docente el método apropiado."; cards.append(note);
+  }
+  sensitivity.replaceChildren();
+  const leaveOut=[];
+  if(combined){
+    const det=document.createElement("details"), title=document.createElement("summary");
+    title.textContent="Sensibilidad: quita un estudio a la vez";
+    det.append(title);
+    const p=document.createElement("p");
+    if(valid.length<3){p.textContent="Con dos estudios, al quitar uno queda un resultado individual, no un metaanálisis. Se necesitan al menos tres para recalcular el combinado al omitir cada estudio.";det.append(p);}
+    else {
+      p.textContent="Combinado con todos: "+answer(combined)+". Compara cada nuevo estimado con este valor; fíjate en su dirección, tamaño e incertidumbre.";
+      const ul=document.createElement("ul");
+      valid.forEach((s,j)=>{
+        const next=combine(valid.filter((_,i)=>i!==j),random);
+        const li=document.createElement("li");li.textContent="Sin "+s.name+": "+answer(next)+" · I² = "+next.i2.toFixed(1)+"%.";ul.append(li);
+        leaveOut.push({omitted:s.name,n:valid.length-1,estimate:displayScale(next.yi),ci95:interval(next).map(displayScale),i2:next.i2});
+      });
+      det.append(p,ul);
+    }
+    sensitivity.append(det);
+  }
+  resultSnapshot={measure:currentMeasure,model:random?"random_DL":"common",n:valid.length,invalidActive:excluded,combined:combined?{estimate:displayScale(combined.yi),ci95:interval(combined).map(displayScale),i2:combined.i2,tau2:combined.tau2}:null,leaveOut};
+  drawForest(valid,combined);
+}
+
+function drawForest(studies,summary){
+  const svg=document.getElementById("metaForestSVG"), ns="http://www.w3.org/2000/svg";
+  svg.replaceChildren();
+  document.getElementById("export-forest").disabled=studies.length===0;
+  if(!studies.length){svg.setAttribute("viewBox","0 0 700 1");return;}
+  const pts=studies.map(s=>({...s,ci:interval(s)}));
+  if(summary)pts.push({...summary,ci:interval(summary),name:"Combinado"});
+  const width=800, row=34, height=pts.length*row+97, base=pts.length*row+30;
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);
+  function shape(tag,attrs,value){
+    const el=document.createElementNS(ns,tag);for(const [key,val] of Object.entries(attrs))el.setAttribute(key,val);
+    if(value!==undefined)el.textContent=value;svg.append(el);
+  }
+  const lo=Math.min(0,...pts.map(p=>p.ci[0])), hi=Math.max(0,...pts.map(p=>p.ci[1]));
+  const pad=Math.max((hi-lo)*.08,.001), min=lo-pad,max=hi+pad,X=v=>210+(v-min)/(max-min)*340;
+  const font={fill:"#0f172a","font-size":12,"font-family":"system-ui,sans-serif"};
+  shape("rect",{width,height,fill:"white"});
+  shape("text",{x:8,y:23,...font,"font-weight":700},"Estudio");
+  shape("text",{x:567,y:23,...font,"font-weight":700},"Efecto [IC 95%]");
+  shape("line",{x1:X(0),x2:X(0),y1:30,y2:base+12,stroke:"#64748b","stroke-dasharray":"4 4"});
+  pts.forEach((p,i)=>{
+    const y=48+i*row, total=summary&&i===pts.length-1;
+    shape("text",{x:8,y:y+4,...font},p.name.length>25?p.name.slice(0,24)+"…":p.name);
+    shape("text",{x:567,y:y+4,...font},answer(p));
+    if(total){
+      shape("polygon",{points:[X(p.ci[0])+","+y,X(p.yi)+","+(y-7),X(p.ci[1])+","+y,X(p.yi)+","+(y+7)].join(" "),fill:"#0d9488"});
+    }else{
+      shape("line",{x1:X(p.ci[0]),x2:X(p.ci[1]),y1:y,y2:y,stroke:"#1e3a5f","stroke-width":2});
+      shape("circle",{cx:X(p.yi),cy:y,r:4,fill:"#1e3a5f"});
+    }
+  });
+  shape("line",{x1:210,x2:550,y1:base+24,y2:base+24,stroke:"#94a3b8"});
+  shape("text",{x:X(0),y:base+42,...font,"text-anchor":"middle"},"Nulo = "+(currentMeasure==="or"?1:0));
+  if(currentMeasure==="or")shape("text",{x:380,y:base+63,...font,"text-anchor":"middle"},"OR en eje logarítmico; valores reportados en escala OR");
+}
+
+function exportForest(){
+  const svg=document.getElementById("metaForestSVG");
+  if(svg.children.length)downloadFile("forest_plot.svg",new XMLSerializer().serializeToString(svg),"image/svg+xml");
+}
+
+function csvSafe(value){
+  const s=String(value??"");
+  return typeof value==="string"&&/^[\s]*[=+@-]/.test(s)?"'"+s:s;
+}
+
+
+function exportMatrixCSV() {
+  const headers = Object.keys(extractionRows[0] || { study: "", use: true });
+  const lines = [headers.join(",")].concat(
+    extractionRows.map(r => headers.map(h => `"${csvSafe(r[h]).replace(/"/g, '""')}"`).join(","))
+  );
+  downloadFile("matriz_extraccion.csv", lines.join("\n"), "text/csv;charset=utf-8;");
+}
+
+function exportLogJSON() {
+  const payload = {
+    fecha: new Date().toISOString(),
+    origen: sampleMode ? "simulado" : "propio",
+    resultado: resultSnapshot,
+    medida: currentMeasure,
+    cribado: corpus,
+    extraccion: extractionRows
+  };
+  downloadFile("expediente_meta_taller.json", JSON.stringify(payload, null, 2), "application/json");
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a=document.createElement("a"), url=URL.createObjectURL(blob);
+  a.href=url; a.download=filename; document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderStep1Summary(); renderScreening(); renderExtractionTable(); goStep(1);
+});
+</script>
+</body>
+</html>
